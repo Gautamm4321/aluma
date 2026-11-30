@@ -671,9 +671,9 @@ footer{position:relative;z-index:2;padding:80px var(--pad) calc(40px + env(safe-
 #passes .back .lg svg{position:static;inset:auto;width:calc(var(--cw) * .1);height:auto;flex:none}
 #passes .back .lg b{font-size:calc(var(--cw) * .05);letter-spacing:.24em;font-weight:700}
 #passes .card .face .acc,#passes .card .face .nm{font-family:ui-monospace,'SF Mono','Menlo','Consolas','Courier New',monospace!important;text-transform:uppercase;font-style:normal;font-weight:600;
-  background:none!important;padding:0!important;border-radius:0;color:color-mix(in srgb,var(--fg,#000) 48%,transparent)!important;opacity:1!important;
+  background:none!important;padding:0!important;border-radius:0;color:color-mix(in srgb,var(--fg,#000) 82%,transparent)!important;opacity:1!important;
   text-shadow:0 1px 0 rgba(255,255,255,.42),0 -1px 0 rgba(0,0,0,.28)}
-#passes .card .back .nm{color:color-mix(in srgb,var(--bfg,#000) 48%,transparent)!important}
+#passes .card .back .nm{color:color-mix(in srgb,var(--bfg,#000) 82%,transparent)!important}
 #passes .card .face .acc{font-size:calc(var(--cw) * .05);letter-spacing:.14em}
 #passes .card .face .nm{font-size:calc(var(--cw) * .085);letter-spacing:.16em;line-height:1.2}
 #passes .card .face .nm:focus{background:rgba(255,255,255,.12)!important}
@@ -836,9 +836,48 @@ html.pp-on #gl{opacity:0!important;visibility:hidden!important}
 html.pp-on .nav{--fg-rgb:244,241,234;--bgc:#080808;color:rgb(var(--fg-rgb))}
 html.pp-on .rail{opacity:.4}
 
+
+/* ===== membership finishes (final spec): Silver · Black · Gold, graphite type, silver-gradient logo ===== */
+#passes .card .face{border-radius:20px!important;border:1px solid rgba(255,255,255,.25)!important}
+#passes .card .face .lg svg circle{fill:url(#alumaLogoGrad)!important}
+#passes .card .face .lg svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))!important}
+#passes .card .face .lg b{color:#C5C7CA!important;background:linear-gradient(180deg,#F2F2F0,#C5C7CA 55%,#92969B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+
+/* ===== exact membership card (reference): centred silver logo, name + MEMBERSHIP at the bottom, fine paper grain ===== */
+#passes .card .face{display:block!important;padding:0!important}
+#passes .card .face .top,#passes .card .face .mid{display:none!important}
+#passes .card .face .xlogo{position:absolute;left:50%;top:44%;width:calc(var(--cw) * .2);transform:translate(-50%,-50%);z-index:2}
+#passes .card .face .xlogo svg{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+#passes .card .face .xlogo circle{fill:url(#alumaLogoGrad)}
+#passes .card .face .xname{position:absolute;left:0;right:0;bottom:13%;z-index:2;text-align:center;font-family:'Jost',system-ui,sans-serif!important;font-weight:400;text-transform:uppercase;color:var(--xt,#292929)}
+#passes .card .face .xname b{display:block;font-weight:400;font-size:calc(var(--cw) * .085);letter-spacing:.24em;padding-left:.24em;line-height:1}
+#passes .card .face .xname span{display:block;margin-top:calc(var(--cw) * .03);font-size:calc(var(--cw) * .048);letter-spacing:.3em;padding-left:.3em;line-height:1}
+#passes .card .back .nm{top:auto!important;bottom:13%!important;transform:none!important;font-family:'Jost',system-ui,sans-serif!important;font-weight:400!important;
+  font-size:calc(var(--cw) * .085)!important;letter-spacing:.24em!important;color:var(--xt,#292929)!important;text-shadow:none!important;opacity:1!important}
+#passes .card .face::before{background-size:70px 70px!important;opacity:.16!important}
+#passes .card .face::after{opacity:0!important}
+#passes .dt .dacc{margin:0 0 18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#fff;opacity:.8}
+
+/* ===== first frame: crisper logo + fully legible type on the edge-light background ===== */
+#passes .hero .logo{width:clamp(76px,7.4vw,104px)!important;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))!important}
+#passes .hero .word{color:#FFFFFF!important;opacity:1!important;font-weight:600!important;letter-spacing:.46em!important;padding-left:.46em!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.55)}
+#passes .hero h1{color:#FFFFFF!important;text-shadow:0 4px 28px rgba(0,0,0,.45)}
+#passes .hero h1 em{color:#FFFFFF!important}
+#passes .hero p{color:#FFFFFF!important;opacity:.92!important;font-weight:400;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#passes .hero .cue,#passes .pcue{color:#FFFFFF!important;opacity:.85!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#passes .hero .cue i,#passes .pcue i{background:#FFFFFF!important}
+@media (max-width:820px){
+  #passes .hero .logo{width:72px!important}
+  #passes .hero .word{font-size:17px!important;margin-top:18px!important}
+  #passes .hero h1{margin-top:22px!important}
+  #passes .hero p{font-size:15px!important;line-height:1.55!important;max-width:28ch!important}
+}
 </style>
 </head>
 <body style="background: rgb(8, 8, 8);">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="alumaLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F2F0"/><stop offset=".5" stop-color="#C5C7CA"/><stop offset="1" stop-color="#92969B"/></linearGradient></defs></svg>
+
 <a class="skip" href="#book">Skip to booking</a>
 
 
@@ -1004,13 +1043,13 @@ html.pp-on .rail{opacity:.4}
 (function(){
   var PASSES={
     mens:[
-      {gl:"Men's",tier:'Elite',acc:'50%',icon:'✦',price:'6,999',strike:'30,000',f:['Hair Cut','Beard & Shave','Head Massage'],bg:'linear-gradient(160deg,#D3D6DB 0%,#B4B8BF 100%)',fg:'#1C2026',bt:'#EEF0F3'},
-      {gl:"Men's",tier:'Classic',acc:'80%',icon:'⦿',price:'14,999',strike:'40,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up'],bg:'linear-gradient(160deg,#E4BC60 0%,#C79A40 100%)',fg:'#2A1C04',bt:'#F4DA80'},
-      {gl:"Men's",tier:'Royal',acc:'100%',icon:'♛',price:'19,999',strike:'60,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(160deg,#E0A898 0%,#C38474 100%)',fg:'#3A1611',bt:'#F4CFC2'}],
+      {gl:"Men's",tier:'Elite',mem:'Silver',xt:'#292929',acc:'50%',icon:'✦',price:'6,999',strike:'30,000',f:['Hair Cut','Beard & Shave','Head Massage'],bg:'linear-gradient(160deg,#F4F4F2 0%,#929392 100%)',fg:'#292929',bt:'#F4F4F2'},
+      {gl:"Men's",tier:'Classic',mem:'Black',xt:'#C5C7CA',acc:'80%',icon:'⦿',price:'14,999',strike:'40,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up'],bg:'linear-gradient(160deg,#292929 0%,#050505 100%)',fg:'#C5C7CA',bt:'#050505'},
+      {gl:"Men's",tier:'Royal',mem:'Gold',xt:'#292929',acc:'100%',icon:'♛',price:'19,999',strike:'60,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(160deg,#F5D19A 0%,#B77B3B 100%)',fg:'#292929',bt:'#F5D19A'}],
     womens:[
-      {gl:"Women's",tier:'Elite',acc:'50%',icon:'✦',price:'7,999',strike:'32,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax'],bg:'linear-gradient(160deg,#D3D6DB 0%,#B4B8BF 100%)',fg:'#1C2026',bt:'#EEF0F3'},
-      {gl:"Women's",tier:'Classic',acc:'80%',icon:'⦿',price:'15,999',strike:'42,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up'],bg:'linear-gradient(160deg,#E4BC60 0%,#C79A40 100%)',fg:'#2A1C04',bt:'#F4DA80'},
-      {gl:"Women's",tier:'Royal',acc:'100%',icon:'♛',price:'20,999',strike:'65,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(160deg,#E0A898 0%,#C38474 100%)',fg:'#3A1611',bt:'#F4CFC2'}]
+      {gl:"Women's",tier:'Elite',mem:'Silver',xt:'#292929',acc:'50%',icon:'✦',price:'7,999',strike:'32,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax'],bg:'linear-gradient(160deg,#F4F4F2 0%,#929392 100%)',fg:'#292929',bt:'#F4F4F2'},
+      {gl:"Women's",tier:'Classic',mem:'Black',xt:'#C5C7CA',acc:'80%',icon:'⦿',price:'15,999',strike:'42,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up'],bg:'linear-gradient(160deg,#292929 0%,#050505 100%)',fg:'#C5C7CA',bt:'#050505'},
+      {gl:"Women's",tier:'Royal',mem:'Gold',xt:'#292929',acc:'100%',icon:'♛',price:'20,999',strike:'65,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(160deg,#F5D19A 0%,#B77B3B 100%)',fg:'#292929',bt:'#F5D19A'}]
   };
   /* card back art: line pattern + Aluma logo (Lusion style) */
   var BACK='<svg viewBox="0 0 200 280" preserveAspectRatio="none"><g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".75">'+
@@ -1036,17 +1075,16 @@ html.pp-on .rail{opacity:.4}
     [].forEach.call(document.querySelectorAll('.card .nm'),function(n){ if(n!==from) n.textContent=v.trim()?v:uname; });
     var inp=document.getElementById('pname'); if(inp&&inp!==from) inp.value=v; }
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
-  function front(p){ return '<div class="top"><div class="lg">'+LOGO+'<b>ALUMA</b></div></div>'+
-    '<div class="mid"><p class="acc">Aluma Access: '+p.acc+'</p></div>'; }
+  function front(p){ return '<div class="xlogo">'+LOGO+'</div><p class="xname"><b>'+p.mem+'</b><span>Membership</span></p>'; }
   var cards=[0,1,2].map(function(i){
     var c=document.createElement('div'); c.className='card';
-    c.innerHTML='<div class="in"><div class="face back"><div class="top"><div class="lg">'+LOGO+'<b>ALUMA</b></div></div><p class="nm" contenteditable="plaintext-only" spellcheck="false" aria-label="Name on pass, tap to edit">'+esc(uname)+'</p></div><div class="face front"></div></div>';
-    var bk=c.querySelector('.back'), tp=PASSES.mens[i]; bk.style.setProperty('--bbg',tp.bg); bk.style.setProperty('--bfg',tp.fg);
+    c.innerHTML='<div class="in"><div class="face back"><div class="xlogo">'+LOGO+'</div><p class="nm" contenteditable="plaintext-only" spellcheck="false" aria-label="Name on pass, tap to edit">'+esc(uname)+'</p></div><div class="face front"></div></div>';
+    var bk=c.querySelector('.back'), tp=PASSES.mens[i]; bk.style.setProperty('--bbg',tp.bg); bk.style.setProperty('--bfg',tp.fg); bk.style.setProperty('--xt',tp.xt);
     c.addEventListener('click',function(e){ if(e.target.closest('.nm')) return; if(!ready()) return; if(sel===i){ closeSel(); return; } if(sel>=0) return; if(mob&&i!==focus){ focus=i; tabs(); return; } openSel(i); });
     var nmEl=c.querySelector('.back .nm'); nmEl.addEventListener('input',function(){ setName(nmEl.textContent,nmEl); }); nmEl.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); nmEl.blur(); } }); nmEl.addEventListener('blur',function(){ if(!nmEl.textContent.trim()) nmEl.textContent=NAMES[flt]; });
     deck.appendChild(c); return {el:c, fr:c.querySelector('.front')};
   });
-  function fillOne(set,i){ var p=PASSES[set][i], f=cards[i].fr; f.style.setProperty('--bgc',p.bg); f.style.setProperty('--fg',p.fg); f.style.setProperty('--btx',p.bt); f.innerHTML=front(p); uname=NAMES[set]; var bn=cards[i]&&cards[i].el.querySelector('.back .nm'); if(bn) bn.textContent=uname; }
+  function fillOne(set,i){ var p=PASSES[set][i], f=cards[i].fr; f.style.setProperty('--bgc',p.bg); f.style.setProperty('--fg',p.fg); f.style.setProperty('--btx',p.bt); f.style.setProperty('--xt',p.xt); f.innerHTML=front(p); uname=NAMES[set]; var bn=cards[i]&&cards[i].el.querySelector('.back .nm'); if(bn) bn.textContent=uname; }
   function fill(set){ [0,1,2].forEach(function(i){fillOne(set,i)}); }
   fill(flt);
 
@@ -1080,7 +1118,7 @@ html.pp-on .rail{opacity:.4}
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'; }
   function panel(i){ var q=PASSES[flt][i];
     dt.style.setProperty('--dbg',q.bg); dt.style.setProperty('--dfg',q.fg);
-    dt.innerHTML='<button class="dx" type="button" aria-label="Close">×</button>'+
+    dt.innerHTML='<button class="dx" type="button" aria-label="Close">×</button>'+'<p class="dacc">'+q.mem+' Membership · Aluma Access '+q.acc+'</p>'+
       '<div class="sg">'+q.f.map(function(x){return '<div><i>'+ico(x)+'</i><span>'+x+'</span></div>'}).join('')+'</div>'+
       '<p class="dp"><s>₹'+q.strike+'</s><b>₹'+q.price+'</b><em>/ year</em></p>'+
       '<input id="pname" maxlength="18" autocomplete="name" placeholder="Type your name" aria-label="Name on your pass" value="'+esc(NAMES[flt])+'">'+
@@ -1314,6 +1352,38 @@ html.pp-on .rail{opacity:.4}
 </script>
 
 
+<!-- 08 BOOKING -->
+<section id="book" class="flow" aria-labelledby="h-book">
+  <div class="book-grid">
+    <div>
+      <div class="book-intro">
+        <h2 id="h-book">Book your appointment</h2>
+        <p class="lead">Pick where, what and when. You confirm and pay in the Aluma app.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><h3><span>1</span>Where</h3><div class="chips" id="chArea" role="group" aria-label="Salon area"><button type="button" class="chip" data-v="Whitefield" aria-pressed="false" aria-label="Whitefield">Whitefield</button><button type="button" class="chip" data-v="Sarjapur Main Road" aria-pressed="false" aria-label="Sarjapur Main Road">Sarjapur Main Road</button><button type="button" class="chip" data-v="Another area in Bengaluru" aria-pressed="false" aria-label="Another area in Bengaluru">Another area in Bengaluru</button></div></li>
+        <li class="step"><h3><span>2</span>What</h3><div class="chips" id="chSvc" role="group" aria-label="Service"><button type="button" class="chip" data-v="Haircut" aria-pressed="false" aria-label="Haircut">Haircut</button><button type="button" class="chip" data-v="Beard and shave" aria-pressed="false" aria-label="Beard and shave">Beard and shave</button><button type="button" class="chip" data-v="Styling and blow-dry" aria-pressed="false" aria-label="Styling and blow-dry">Styling and blow-dry</button><button type="button" class="chip" data-v="Hair spa" aria-pressed="false" aria-label="Hair spa">Hair spa</button><button type="button" class="chip" data-v="Facials" aria-pressed="false" aria-label="Facials">Facials</button><button type="button" class="chip" data-v="Waxing and threading" aria-pressed="false" aria-label="Waxing and threading">Waxing and threading</button></div></li>
+        <li class="step"><h3><span>3</span>Who</h3><div class="chips" id="chWho" role="group" aria-label="Barber"><button type="button" class="chip" data-v="Any available barber" aria-pressed="false" aria-label="Any available barber">Any available barber</button><button type="button" class="chip" data-v="I’ll choose from profiles in the app" aria-pressed="false" aria-label="Choose from profiles in the app">Choose from profiles in the app</button></div></li>
+        <li class="step"><h3><span>4</span>When</h3><div class="chips" id="chDate" role="group" aria-label="Date"><button type="button" class="chip date" data-v="Tuesday, 29 September" aria-pressed="false" aria-label="Tuesday, 29 September"><small>Today</small><b>29</b></button><button type="button" class="chip date" data-v="Wednesday, 30 September" aria-pressed="false" aria-label="Wednesday, 30 September"><small>Wed</small><b>30</b></button><button type="button" class="chip date" data-v="Thursday, 1 October" aria-pressed="false" aria-label="Thursday, 1 October"><small>Thu</small><b>1</b></button><button type="button" class="chip date" data-v="Friday, 2 October" aria-pressed="false" aria-label="Friday, 2 October"><small>Fri</small><b>2</b></button><button type="button" class="chip date" data-v="Saturday, 3 October" aria-pressed="false" aria-label="Saturday, 3 October"><small>Sat</small><b>3</b></button><button type="button" class="chip date" data-v="Sunday, 4 October" aria-pressed="false" aria-label="Sunday, 4 October"><small>Sun</small><b>4</b></button><button type="button" class="chip date" data-v="Monday, 5 October" aria-pressed="false" aria-label="Monday, 5 October"><small>Mon</small><b>5</b></button></div><div class="chips times" id="chTime" role="group" aria-label="Time"><button type="button" class="chip" data-v="10:00" aria-pressed="false" aria-label="10:00">10:00</button><button type="button" class="chip" data-v="11:30" aria-pressed="false" aria-label="11:30">11:30</button><button type="button" class="chip" data-v="13:00" aria-pressed="false" aria-label="13:00">13:00</button><button type="button" class="chip" data-v="15:00" aria-pressed="false" aria-label="15:00">15:00</button><button type="button" class="chip" data-v="16:30" aria-pressed="false" aria-label="16:30">16:30</button><button type="button" class="chip" data-v="18:00" aria-pressed="false" aria-label="18:00">18:00</button><button type="button" class="chip" data-v="19:30" aria-pressed="false" aria-label="19:30">19:30</button></div></li>
+      </ol>
+    </div>
+    <aside class="summary" aria-live="polite">
+      <h3>Your booking</h3>
+      <dl id="sumList"><dt>Where</dt><dd class="empty">Not chosen yet</dd><dt>What</dt><dd class="empty">Not chosen yet</dd><dt>Who</dt><dd class="empty">Not chosen yet</dd><dt>When</dt><dd class="empty">Not chosen yet</dd></dl>
+      <button class="btn solid" id="toApp" type="button" disabled="">Continue in the Aluma app</button>
+      <a class="btn wa" id="toWa" href="https://wa.me/917892962859?text=Hi%20Aluma%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.25-1.6a12.1 12.1 0 0 0 3.79.61C22.68 28 28 22.64 28 16.03 28 9.4 22.68 3 16.04 3Zm0 22.83c-1.2 0-2.38-.22-3.48-.63l-.25-.1-4.9.95.98-4.75-.16-.26a9.85 9.85 0 0 1-1.52-5.27c0-5.44 4.43-9.86 9.33-9.86 5.06 0 9.79 4.42 9.79 9.86 0 5.43-4.73 10.06-9.79 10.06Zm5.38-7.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47a8.9 8.9 0 0 1-1.65-2.05c-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.07 2.86 1.22 3.06.15.2 2.1 3.2 5.08 4.48.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>Book on WhatsApp</a>
+      <div class="handoff" id="handoff">
+        <p>Open Aluma to see live availability and confirm this booking.</p>
+        <div class="stores">
+          <a class="btn solid sm" href="https://play.google.com/store/apps/details?id=com.aluma.salon" target="_blank" rel="noopener">Google Play</a>
+          <a class="btn sm" href="https://apps.apple.com/in/app/aluma-salon/id6498151574" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+      <p class="note">Times shown here are examples. Live slots appear in the app.</p>
+    </aside>
+  </div>
+</section>
+
 <!-- 03 EXPERIENCE -->
 <section id="experience" class="pin" data-hd="330" data-hm="290" aria-labelledby="h-exp" style="height: 2772px;">
   <div class="layer over" style="transform: translate3d(0px, 4111px, 0px); opacity: 0; visibility: hidden;">
@@ -1478,38 +1548,6 @@ html.pp-on .rail{opacity:.4}
   </div>
 </section>
 
-<!-- 08 BOOKING -->
-<section id="book" class="flow" aria-labelledby="h-book">
-  <div class="book-grid">
-    <div>
-      <div class="book-intro">
-        <h2 id="h-book">Book your appointment</h2>
-        <p class="lead">Pick where, what and when. You confirm and pay in the Aluma app.</p>
-      </div>
-      <ol class="steps">
-        <li class="step"><h3><span>1</span>Where</h3><div class="chips" id="chArea" role="group" aria-label="Salon area"><button type="button" class="chip" data-v="Whitefield" aria-pressed="false" aria-label="Whitefield">Whitefield</button><button type="button" class="chip" data-v="Sarjapur Main Road" aria-pressed="false" aria-label="Sarjapur Main Road">Sarjapur Main Road</button><button type="button" class="chip" data-v="Another area in Bengaluru" aria-pressed="false" aria-label="Another area in Bengaluru">Another area in Bengaluru</button></div></li>
-        <li class="step"><h3><span>2</span>What</h3><div class="chips" id="chSvc" role="group" aria-label="Service"><button type="button" class="chip" data-v="Haircut" aria-pressed="false" aria-label="Haircut">Haircut</button><button type="button" class="chip" data-v="Beard and shave" aria-pressed="false" aria-label="Beard and shave">Beard and shave</button><button type="button" class="chip" data-v="Styling and blow-dry" aria-pressed="false" aria-label="Styling and blow-dry">Styling and blow-dry</button><button type="button" class="chip" data-v="Hair spa" aria-pressed="false" aria-label="Hair spa">Hair spa</button><button type="button" class="chip" data-v="Facials" aria-pressed="false" aria-label="Facials">Facials</button><button type="button" class="chip" data-v="Waxing and threading" aria-pressed="false" aria-label="Waxing and threading">Waxing and threading</button></div></li>
-        <li class="step"><h3><span>3</span>Who</h3><div class="chips" id="chWho" role="group" aria-label="Barber"><button type="button" class="chip" data-v="Any available barber" aria-pressed="false" aria-label="Any available barber">Any available barber</button><button type="button" class="chip" data-v="I’ll choose from profiles in the app" aria-pressed="false" aria-label="Choose from profiles in the app">Choose from profiles in the app</button></div></li>
-        <li class="step"><h3><span>4</span>When</h3><div class="chips" id="chDate" role="group" aria-label="Date"><button type="button" class="chip date" data-v="Tuesday, 29 September" aria-pressed="false" aria-label="Tuesday, 29 September"><small>Today</small><b>29</b></button><button type="button" class="chip date" data-v="Wednesday, 30 September" aria-pressed="false" aria-label="Wednesday, 30 September"><small>Wed</small><b>30</b></button><button type="button" class="chip date" data-v="Thursday, 1 October" aria-pressed="false" aria-label="Thursday, 1 October"><small>Thu</small><b>1</b></button><button type="button" class="chip date" data-v="Friday, 2 October" aria-pressed="false" aria-label="Friday, 2 October"><small>Fri</small><b>2</b></button><button type="button" class="chip date" data-v="Saturday, 3 October" aria-pressed="false" aria-label="Saturday, 3 October"><small>Sat</small><b>3</b></button><button type="button" class="chip date" data-v="Sunday, 4 October" aria-pressed="false" aria-label="Sunday, 4 October"><small>Sun</small><b>4</b></button><button type="button" class="chip date" data-v="Monday, 5 October" aria-pressed="false" aria-label="Monday, 5 October"><small>Mon</small><b>5</b></button></div><div class="chips times" id="chTime" role="group" aria-label="Time"><button type="button" class="chip" data-v="10:00" aria-pressed="false" aria-label="10:00">10:00</button><button type="button" class="chip" data-v="11:30" aria-pressed="false" aria-label="11:30">11:30</button><button type="button" class="chip" data-v="13:00" aria-pressed="false" aria-label="13:00">13:00</button><button type="button" class="chip" data-v="15:00" aria-pressed="false" aria-label="15:00">15:00</button><button type="button" class="chip" data-v="16:30" aria-pressed="false" aria-label="16:30">16:30</button><button type="button" class="chip" data-v="18:00" aria-pressed="false" aria-label="18:00">18:00</button><button type="button" class="chip" data-v="19:30" aria-pressed="false" aria-label="19:30">19:30</button></div></li>
-      </ol>
-    </div>
-    <aside class="summary" aria-live="polite">
-      <h3>Your booking</h3>
-      <dl id="sumList"><dt>Where</dt><dd class="empty">Not chosen yet</dd><dt>What</dt><dd class="empty">Not chosen yet</dd><dt>Who</dt><dd class="empty">Not chosen yet</dd><dt>When</dt><dd class="empty">Not chosen yet</dd></dl>
-      <button class="btn solid" id="toApp" type="button" disabled="">Continue in the Aluma app</button>
-      <a class="btn wa" id="toWa" href="https://wa.me/917892962859?text=Hi%20Aluma%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.25-1.6a12.1 12.1 0 0 0 3.79.61C22.68 28 28 22.64 28 16.03 28 9.4 22.68 3 16.04 3Zm0 22.83c-1.2 0-2.38-.22-3.48-.63l-.25-.1-4.9.95.98-4.75-.16-.26a9.85 9.85 0 0 1-1.52-5.27c0-5.44 4.43-9.86 9.33-9.86 5.06 0 9.79 4.42 9.79 9.86 0 5.43-4.73 10.06-9.79 10.06Zm5.38-7.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47a8.9 8.9 0 0 1-1.65-2.05c-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.07 2.86 1.22 3.06.15.2 2.1 3.2 5.08 4.48.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>Book on WhatsApp</a>
-      <div class="handoff" id="handoff">
-        <p>Open Aluma to see live availability and confirm this booking.</p>
-        <div class="stores">
-          <a class="btn solid sm" href="https://play.google.com/store/apps/details?id=com.aluma.salon" target="_blank" rel="noopener">Google Play</a>
-          <a class="btn sm" href="https://apps.apple.com/in/app/aluma-salon/id6498151574" target="_blank" rel="noopener">App Store</a>
-        </div>
-      </div>
-      <p class="note">Times shown here are examples. Live slots appear in the app.</p>
-    </aside>
-  </div>
-</section>
-
 <!-- 10 FINAL -->
 <section id="final" class="pin" data-hd="170" data-hm="150" aria-labelledby="h-final" style="height: 1434px;">
   <div class="layer under" style="transform: translate3d(0px, 26659px, 0px); opacity: 0; visibility: hidden;"><div class="final-word" aria-hidden="true">ALUMA</div></div>
@@ -1558,9 +1596,9 @@ const SERVICES = [
 ];
 const PH = t => `<span class="ph" title="Placeholder: confirm with Aluma">${t}</span>`;
 const LOCS = [
-  {area:'Whitefield', name:'Aluma Salon, Hair Revive Studio', kind:'Unisex salon', addr:PH('Street address'), hours:PH('Opening hours'), phone:PH('Phone'), svc:'Haircuts, facials, waxing, hair spa, threading', pos:[.87,.40]},
-  {area:'Sarjapur Main Road', name:'Aluma Unisex Salon', kind:'Unisex salon', addr:PH('Street address'), hours:PH('Opening hours'), phone:PH('Phone'), svc:PH('Services offered'), pos:[.72,.77]},
-  {area:'Kudlu', name:'Aluma Salon, Kudlu', kind:'Unisex salon', addr:PH('Street address'), hours:PH('Opening hours'), phone:PH('Phone'), svc:PH('Services offered'), pos:[.57,.84]}
+  {area:'Whitefield', name:'Aluma Salon, Hair Revive Studio', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=ALUMA+SALON+Whitefield+Shubhtaa+Towers" target="_blank" rel="noopener">'+'3rd Floor, Shubhtaa Towers, near Kadugodi Tree Park Metro &amp; Hope Farm Signal, ITPL Whitefield Main Rd, Whitefield, Bengaluru 560066</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.87,.40]},
+  {area:'Sarjapur Main Road', name:'Aluma Unisex Salon', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=ALUMA+SALON+Sarjapur+Bloomingdell+Layout+Kasavanahalli" target="_blank" rel="noopener">'+'13A, Bloomingdell Layout, Sarjapur Main Rd, opp. Wipro Technologies, Kasavanahalli, Bengaluru 560035</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.72,.77]},
+  {area:'Kudlu', name:'Aluma Salon, Kudlu', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=Aluma+Unisex+Salon+Hosa+Road+Parappana+Agrahara" target="_blank" rel="noopener">'+'34, Sai Baba Layout, Hosa Rd, near Neo Supermarket, Parappana Agrahara, Bengaluru 560100</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.57,.84]}
 ];
 
 /* ================= helpers ================= */
@@ -1715,7 +1753,7 @@ document.addEventListener('click', e => {
 if(coarse) $('.snip-label').textContent = 'Tap the scissors';
 
 /* ================= Sections & scroll-layers ================= */
-const secEls = ['top','about','experience','locations','app','book','final'].map(id => document.getElementById(id));
+const secEls = ['top','about','book','experience','locations','app','final'].map(id => document.getElementById(id));
 const SEC = secEls.map(el => ({el, id:el.id, pinned:el.classList.contains('pin'), layers:$$(':scope > .layer', el), ty:0, start:0, end:0, p:0}));
 const byId = Object.fromEntries(SEC.map(s=>[s.id,s]));
 
@@ -3192,4 +3230,5 @@ Promise.race([fontsReady, new Promise(r => setTimeout(r, 3000))]).then(start);
   resize();
 })();
 </script>
+<script src="aluma-dock.js" defer></script>
 </body></html>
