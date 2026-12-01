@@ -407,8 +407,8 @@ h3{font-weight:400;font-size:clamp(21px,1.8vw,28px);line-height:1.2;letter-spaci
 .summary dt{opacity:.55}
 .summary dd.empty{opacity:.4}
 .summary .btn{width:100%}
-.summary .btn.wa{margin-top:12px;background:#25D366;border-color:#25D366;color:#fff;text-decoration:none}
-.summary .btn.wa:hover{background:#1EBE5B;border-color:#1EBE5B}
+.summary .btn.wa{margin-top:12px;background:#080808;border-color:#080808;color:#fff;text-decoration:none}
+.summary .btn.wa:hover{background:#262626;border-color:#262626}
 .summary .btn.wa svg{width:20px;height:20px}
 .handoff{margin-top:18px;display:none}
 .handoff.show{display:block}
@@ -517,7 +517,8 @@ footer{position:relative;z-index:2;padding:80px var(--pad) calc(40px + env(safe-
   .map-hit .pin-btn:nth-of-type(3) b{right:auto;left:30px}
   .map text{font-size:15px}
   .pin-btn b{font-size:13px;opacity:.9}
-  .loc-panel{left:var(--pad);right:var(--pad);width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);padding:16px 18px;border-radius:18px}
+  .loc-panel{left:var(--pad);right:var(--pad);width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding:16px 18px;border-radius:18px}
+  .loc-panel .btn{margin-right:76px}   /* contact icons sit in the card's free bottom-right corner */
   .loc-panel .area{font-size:12px}
   .loc-panel h3{font-size:19px;line-height:1.2;margin:2px 0 10px}
   .loc-panel dl{grid-template-columns:64px 1fr;gap:5px 10px;font-size:12.5px;line-height:1.4;margin-bottom:12px}
@@ -849,7 +850,7 @@ footer{position:relative;z-index:2;padding:80px var(--pad) calc(40px + env(safe-
 #passes .brand span{display:none}
 #passes .seg{justify-self:center}
 #passes .seg button{height:32px;padding:0 16px;font-size:13px}
-#passes .mtabs{display:flex}
+#passes .mtabs{display:none!important}
 #passes .marr{display:flex}
 #passes .dt{width:auto;left:20px;right:20px;transform:none}
 #passes .dt .dx{top:auto;bottom:calc(100% + 20px);right:0;width:34px;height:34px;font-size:18px}
@@ -927,6 +928,22 @@ html.pp-on .rail{opacity:.4}
 
 /* iOS: keep every layer of a card face from showing through when flipped */
 #passes .card .face,#passes .card .face *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+
+/* ===== metal finish (colours unchanged): bevelled edges, stamped logo + type, slow light sweep ===== */
+#passes .card .face{box-shadow:0 30px 60px -24px rgba(0,0,0,.85),
+  inset 1px 1px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(0,0,0,.45),
+  inset 0 0 0 3px rgba(255,255,255,.06),inset 3px 4px 10px rgba(255,255,255,.10),inset -4px -6px 14px rgba(0,0,0,.28)!important}
+#passes .card .face::after{display:block!important;content:""!important;position:absolute!important;top:-20%!important;bottom:-20%!important;left:-60%!important;width:70%!important;height:auto!important;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.07) 35%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.07) 65%,rgba(255,255,255,0) 100%)!important;
+  mix-blend-mode:normal!important;opacity:1!important;z-index:1!important;pointer-events:none;transform:translateX(0) skewX(-12deg);will-change:transform;animation:metalSweep 7s cubic-bezier(.45,0,.25,1) infinite}
+#passes .card:nth-child(2) .face::after{animation-delay:-2.3s}#passes .card:nth-child(3) .face::after{animation-delay:-4.6s}
+@keyframes metalSweep{0%,62%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(330%) skewX(-12deg)}}
+#passes .card .face .xlogo svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.45)) drop-shadow(0 -1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(0,0,0,.35))!important}
+#passes .card .face .xname,#passes .card .back .nm{text-shadow:0 1px 0 rgba(255,255,255,.38),0 -1px 0 rgba(0,0,0,.45)!important}
+@media (prefers-reduced-motion:reduce){#passes .card .face::after{animation:none;opacity:0!important}}
+
+/* no moving light sweep on the cards */
+#passes .card .face::after{display:none!important;animation:none!important}
 </style>
 </head>
 <body style="background: rgb(8, 8, 8);">
@@ -1213,7 +1230,7 @@ html.pp-on .rail{opacity:.4}
     /* 1. hero: logo + text, light at full */
     var hOut=eio(seg_(p,.06,.2));
     hero.style.opacity=(1-hOut).toFixed(3); hero.style.pointerEvents=hOut>.5?'none':''; hero.style.transform='translateY('+(-hOut*80)+'px) scale('+(1-hOut*.08)+')';
-    var ecoT=ecoTop, lt=((1-clamp((H*.7-ecoT)/(H*.7),0,1))*clamp(1-scene.getBoundingClientRect().top/(H*.6),0,1)).toFixed(3); neon.style.opacity=lt; neon.classList.toggle('paused',+lt<.01); bloom.style.opacity=lt; document.getElementById('screen').style.opacity=lt; /* edge light on hero + cards, fades out as the hair frame comes in */
+    var ecoT=ecoTop, lt=(clamp((ecoT-H*.45)/(H*.5),0,1)*clamp(1-scene.getBoundingClientRect().top/(H*.6),0,1)).toFixed(3); neon.style.opacity=lt; neon.classList.toggle('paused',+lt<.01); bloom.style.opacity=lt; document.getElementById('screen').style.opacity=lt; /* edge light on hero + cards, fades out as the hair frame comes in */
     /* heading */
     var sIn=eo(seg_(p,.3,.42)); sh.style.opacity=sIn.toFixed(3); sh.style.transform='translateY('+((1-sIn)*30)+'px)';
     /* 2. deck rises */
@@ -1501,7 +1518,7 @@ html.pp-on .rail{opacity:.4}
       <div class="loc-tabs" id="locTabs" role="group" aria-label="Choose a salon"></div>
     </div>
     <div class="map-hit" id="mapHit"></div>
-    <div class="loc-panel" id="locPanel" aria-live="polite"><p class="area">Whitefield, Bengaluru</p><h3>Aluma Salon, Hair Revive Studio</h3>
+    <div class="loc-panel" id="locPanel" aria-live="polite"><p class="area">Whitefield, Bengaluru</p><h3>Aluma salon - Whitefield</h3>
     <dl><dt>Type</dt><dd>Unisex salon</dd><dt>Address</dt><dd><span class="ph" title="Placeholder: confirm with Aluma">Street address</span></dd><dt>Hours</dt><dd><span class="ph" title="Placeholder: confirm with Aluma">Opening hours</span></dd><dt>Phone</dt><dd><span class="ph" title="Placeholder: confirm with Aluma">Phone</span></dd><dt>Services</dt><dd>Haircuts, facials, waxing, hair spa, threading</dd></dl>
     <a class="btn solid sm" href="#book" data-book-area="0">Book at this salon</a></div>
   </div>
@@ -1676,9 +1693,9 @@ const SERVICES = [
 ];
 const PH = t => `<span class="ph" title="Placeholder: confirm with Aluma">${t}</span>`;
 const LOCS = [
-  {area:'Whitefield', name:'Aluma Salon, Hair Revive Studio', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=ALUMA+SALON+Whitefield+Shubhtaa+Towers" target="_blank" rel="noopener">'+'3rd Floor, Shubhtaa Towers, near Kadugodi Tree Park Metro &amp; Hope Farm Signal, ITPL Whitefield Main Rd, Whitefield, Bengaluru 560066</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.87,.40]},
-  {area:'Sarjapur Main Road', name:'Aluma Unisex Salon', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=ALUMA+SALON+Sarjapur+Bloomingdell+Layout+Kasavanahalli" target="_blank" rel="noopener">'+'13A, Bloomingdell Layout, Sarjapur Main Rd, opp. Wipro Technologies, Kasavanahalli, Bengaluru 560035</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.72,.77]},
-  {area:'Kudlu', name:'Aluma Salon, Kudlu', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=Aluma+Unisex+Salon+Hosa+Road+Parappana+Agrahara" target="_blank" rel="noopener">'+'34, Sai Baba Layout, Hosa Rd, near Neo Supermarket, Parappana Agrahara, Bengaluru 560100</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.57,.84]}
+  {area:'Whitefield', name:'Aluma salon - Whitefield', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=ALUMA+SALON+Whitefield+Shubhtaa+Towers" target="_blank" rel="noopener">'+'3rd Floor, Shubhtaa Towers, near Kadugodi Tree Park Metro &amp; Hope Farm Signal, ITPL Whitefield Main Rd, Whitefield, Bengaluru 560066</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.87,.40]},
+  {area:'Sarjapur Main Road', name:'Aluma salon - Sarjapur', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=ALUMA+SALON+Sarjapur+Bloomingdell+Layout+Kasavanahalli" target="_blank" rel="noopener">'+'13A, Bloomingdell Layout, Sarjapur Main Rd, opp. Wipro Technologies, Kasavanahalli, Bengaluru 560035</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.72,.77]},
+  {area:'Kudlu', name:'Aluma salon - Kudlu', kind:'Unisex salon', addr:'<a href="https://www.google.com/maps/search/?api=1&query=Aluma+Unisex+Salon+Hosa+Road+Parappana+Agrahara" target="_blank" rel="noopener">'+'34, Sai Baba Layout, Hosa Rd, near Neo Supermarket, Parappana Agrahara, Bengaluru 560100</a>', hours:'9 AM – 10 PM, every day', phone:'<a href="tel:+917892962859">+91 78929 62859</a>', svc:'<a href="menu.html">View services &amp; prices</a>', pos:[.57,.84]}
 ];
 
 /* ================= helpers ================= */

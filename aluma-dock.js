@@ -5,7 +5,7 @@
   var LINKS={
     whatsapp:'https://wa.me/917892962859?text='+encodeURIComponent('Hi Aluma, I would like to know more.'),
     phone:'tel:+917892962859',
-    instagram:'https://www.instagram.com/alumadaddy/',
+    instagram:'https://www.instagram.com/aluma.salon/',
     email:'mailto:info@aluma.salon'
   };
   var I={
