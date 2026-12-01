@@ -6,9 +6,10 @@
 <title>Aluma Salon | Yearly Passes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#F4F1EA;--ink:#0A0A10;--g:#039866;--b:#311FE5;--m:#C30498}
+:root{--ivory:#F4F1EA;--ink:#000000;--g:#039866;--b:#311FE5;--m:#C30498}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:auto}
 body{background:var(--ink);color:var(--ivory);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -17,16 +18,16 @@ a{color:inherit}
 
 /* ===== edge light (matched to ORYZO): a full-spectrum hue wheel turning once every 1.2s behind a soft, rounded dark screen ===== */
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.neon{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0E0A0B}
-.neon::before{content:"";position:absolute;inset:-25%;
-  background:conic-gradient(from var(--a) at 50% 50%,#FF2D3C 0deg,#FF8A1E 30deg,#FFE62E 62deg,#9BFF3C 100deg,#2EFFA8 145deg,#2EE6FF 185deg,#4B6BFF 225deg,#8C42FF 262deg,#F02BFF 300deg,#FF2B9A 335deg,#FF2D3C 360deg);
-  animation:ang 4s linear infinite;filter:saturate(1.3) brightness(1.3)}
+.neon{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#000}
+.neon::before{content:"";position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:conic-gradient(from 0deg at 50% 50%,#FFFFFF 0deg,#606060 45deg,#222222 80deg,#B6B6B6 120deg,#FFFFFF 165deg,#787878 210deg,#282828 250deg,#C8C8C8 295deg,#FFFFFF 335deg,#FFFFFF 360deg);animation:angr 4s linear infinite;will-change:transform;backface-visibility:hidden}
+@keyframes angr{to{transform:rotate(360deg)}}
+.neon.paused::before{animation-play-state:paused}
 @keyframes ang{to{--a:360deg}}
 /* thin, hot band right at the screen edge (lets ~10% of the colour wash through) */
-.bloom{position:fixed;inset:var(--gl);z-index:1;pointer-events:none;border-radius:var(--gr);background:rgba(43,26,21,.9);filter:blur(var(--gb))}
+.bloom{position:fixed;inset:var(--glw);z-index:1;pointer-events:none;border-radius:var(--gr);background:rgba(0,0,0,.9);filter:blur(var(--gb))}
 /* wide soft wash: the colour of each edge tints ~150px into the screen, centre stays dark */
-.screen{display:block;position:fixed;inset:var(--gw);z-index:1;pointer-events:none;border-radius:calc(var(--gr) * 3);background:rgba(43,26,21,.88);filter:blur(var(--gwb))}
-:root{--gl:9px;--gb:18px;--gr:46px;--gw:120px;--gwb:160px}
+.screen{display:block;position:fixed;inset:var(--gw);z-index:1;pointer-events:none;border-radius:calc(var(--gr) * 3);background:rgba(0,0,0,.88);filter:blur(var(--gwb))}
+:root{--glw:14px;--gl:9px;--gb:18px;--gr:46px;--gw:120px;--gwb:160px}
 /* ===== header ===== */
 /* header buttons sized like the menu page Back button */
 .hdr{position:fixed;top:0;left:0;right:0;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(var(--gl) + 22px) calc(var(--gl) + clamp(16px,2.4vw,36px)) 0}
@@ -205,6 +206,19 @@ a{color:inherit}
   .hero h1{margin-top:22px!important}
   .hero p{font-size:15px!important;line-height:1.55!important;max-width:28ch!important}
 }
+
+/* ===== membership cards v2 (final reference): metal gradients, Alata type, solid logo, brushed-metal grain ===== */
+.card .face{border-radius:24px!important;border:1.25px solid var(--xb,rgba(255,255,255,.25))!important;box-shadow:0 30px 60px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.card .face::before{background:url(card-grain.png) 0 0/256px 256px repeat!important;mix-blend-mode:normal!important;opacity:.3!important}
+.card .face::after{display:none!important}
+.card .face .xlogo circle{fill:var(--xl,var(--xt,#080808))!important}
+.card .face .xlogo svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.28)) drop-shadow(0 -1px 0 rgba(0,0,0,.35))!important}
+.card .face .xlogo{top:41%!important;width:calc(var(--cw) * .2)!important}
+.card .face .xname,.card .back .nm{font-family:'Alata','Jost',system-ui,sans-serif!important;color:var(--xt,#080808)!important;font-weight:400!important}
+.card .face .xname{bottom:17%!important}
+.card .face .xname b{font-size:calc(var(--cw) * .085)!important;letter-spacing:6px!important;padding-left:6px!important}
+.card .face .xname span{margin-top:calc(var(--cw) * .032)!important;font-size:calc(var(--cw) * .056)!important;letter-spacing:5px!important;padding-left:5px!important}
+.card .back .nm{bottom:17%!important;font-size:calc(var(--cw) * .085)!important;letter-spacing:6px!important;text-transform:uppercase}
 /* mobile left / right arrows under the cards */
 .marr{position:absolute;left:0;right:0;z-index:9;display:none;justify-content:center;gap:64px;opacity:0;pointer-events:none;transition:opacity .5s}
 .marr button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);
@@ -231,7 +245,7 @@ a{color:inherit}
 .st.sv .num{color:#fff;opacity:.7}
 .eco .half,.eco .hairc{display:none!important}
 .epin{position:sticky;top:0;height:100vh;height:100svh}
-.ewin{position:absolute;inset:0;border-radius:0;overflow:hidden;background:#050507;perspective:1400px;isolation:isolate}
+.ewin{position:absolute;inset:0;border-radius:0;overflow:hidden;background:#000;perspective:1400px;isolation:isolate}
 .half{position:absolute;inset:-6%;z-index:4;will-change:transform;transform-style:preserve-3d}
 .half .tex{position:absolute;inset:-4%;background:url(eco/hair-split.jpg) center/cover no-repeat;will-change:transform}
 .half::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.55));pointer-events:none}
@@ -341,7 +355,7 @@ a{color:inherit}
   .tw{left:34%}
   .half .tex{background-image:url(eco/hair-split-m.jpg);inset:-2%}
   .hdr{grid-template-columns:auto 1fr auto;gap:10px;padding:calc(var(--gl) + 14px) calc(var(--gl) + 12px) 0}
-  :root{--gl:6px;--gb:11px;--gr:30px;--gw:60px;--gwb:90px}
+  :root{--glw:9px;--gl:6px;--gb:11px;--gr:30px;--gw:60px;--gwb:90px}
   .brand span{display:none}
 
   .seg{justify-self:center}.seg button{height:32px;padding:0 16px;font-size:13px}
@@ -444,13 +458,13 @@ a{color:inherit}
 (function(){
   var PASSES={
     mens:[
-      {gl:"Men's",tier:'Elite',mem:'Silver',xt:'#292929',acc:'50%',icon:'✦',price:'6,999',strike:'30,000',f:['Hair Cut','Beard & Shave','Head Massage'],bg:'linear-gradient(160deg,#F4F4F2 0%,#929392 100%)',fg:'#292929',bt:'#F4F4F2'},
-      {gl:"Men's",tier:'Classic',mem:'Black',xt:'#C5C7CA',acc:'80%',icon:'⦿',price:'14,999',strike:'40,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up'],bg:'linear-gradient(160deg,#292929 0%,#050505 100%)',fg:'#C5C7CA',bt:'#050505'},
-      {gl:"Men's",tier:'Royal',mem:'Gold',xt:'#292929',acc:'100%',icon:'♛',price:'19,999',strike:'60,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(160deg,#F5D19A 0%,#B77B3B 100%)',fg:'#292929',bt:'#F5D19A'}],
+      {gl:"Men's",tier:'Elite',mem:'Silver',xt:'#0E0D0D',xb:'#D9D6D4',xl:'#141313',acc:'50%',icon:'✦',price:'6,999',strike:'30,000',f:['Hair Cut','Beard & Shave','Head Massage'],bg:'linear-gradient(180deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,0) 70%,rgba(0,0,0,.04) 100%),linear-gradient(104deg,#E2DEDD 0%,#D0CCCB 12%,#B9B5B4 24%,#A19D9C 36%,#8A8685 48%,#777372 60%,#696564 72%,#615D5C 84%,#605C5B 92%,#666161 100%)',fg:'#080808',bt:'#D3CECD'},
+      {gl:"Men's",tier:'Classic',mem:'Black',xt:'#E6BC6E',xb:'#8A8A8A',xl:'#E6BC6E',acc:'80%',icon:'⦿',price:'14,999',strike:'40,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up'],bg:'linear-gradient(172deg,#32302F 0%,#1E1E1E 14%,#141414 30%,#101010 48%,#0B0B0B 66%,#080808 84%,#070707 100%)',fg:'#E6BC6E',bt:'#141414'},
+      {gl:"Men's",tier:'Royal',mem:'Gold',xt:'#0C0804',xb:'#F2D28D',xl:'#3E2408',acc:'100%',icon:'♛',price:'19,999',strike:'60,000',f:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(180deg,rgba(255,236,190,.10) 0%,rgba(255,236,190,0) 30%,rgba(0,0,0,0) 55%,rgba(70,35,0,.16) 100%),linear-gradient(104deg,#F5D085 0%,#ECBF70 14%,#E1AF60 27%,#D3A055 40%,#C38D47 52%,#B37C3B 63%,#A57033 74%,#9C672D 84%,#99642A 92%,#A26C2F 100%)',fg:'#090909',bt:'#E8B766'}],
     womens:[
-      {gl:"Women's",tier:'Elite',mem:'Silver',xt:'#292929',acc:'50%',icon:'✦',price:'7,999',strike:'32,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax'],bg:'linear-gradient(160deg,#F4F4F2 0%,#929392 100%)',fg:'#292929',bt:'#F4F4F2'},
-      {gl:"Women's",tier:'Classic',mem:'Black',xt:'#C5C7CA',acc:'80%',icon:'⦿',price:'15,999',strike:'42,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up'],bg:'linear-gradient(160deg,#292929 0%,#050505 100%)',fg:'#C5C7CA',bt:'#050505'},
-      {gl:"Women's",tier:'Royal',mem:'Gold',xt:'#292929',acc:'100%',icon:'♛',price:'20,999',strike:'65,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(160deg,#F5D19A 0%,#B77B3B 100%)',fg:'#292929',bt:'#F5D19A'}]
+      {gl:"Women's",tier:'Elite',mem:'Silver',xt:'#0E0D0D',xb:'#D9D6D4',xl:'#141313',acc:'50%',icon:'✦',price:'7,999',strike:'32,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax'],bg:'linear-gradient(180deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,0) 70%,rgba(0,0,0,.04) 100%),linear-gradient(104deg,#E2DEDD 0%,#D0CCCB 12%,#B9B5B4 24%,#A19D9C 36%,#8A8685 48%,#777372 60%,#696564 72%,#615D5C 84%,#605C5B 92%,#666161 100%)',fg:'#080808',bt:'#D3CECD'},
+      {gl:"Women's",tier:'Classic',mem:'Black',xt:'#E6BC6E',xb:'#8A8A8A',xl:'#E6BC6E',acc:'80%',icon:'⦿',price:'15,999',strike:'42,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up'],bg:'linear-gradient(172deg,#32302F 0%,#1E1E1E 14%,#141414 30%,#101010 48%,#0B0B0B 66%,#080808 84%,#070707 100%)',fg:'#E6BC6E',bt:'#141414'},
+      {gl:"Women's",tier:'Royal',mem:'Gold',xt:'#0C0804',xb:'#F2D28D',xl:'#3E2408',acc:'100%',icon:'♛',price:'20,999',strike:'65,000',f:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up','Pedicure & Manicure'],bg:'linear-gradient(180deg,rgba(255,236,190,.10) 0%,rgba(255,236,190,0) 30%,rgba(0,0,0,0) 55%,rgba(70,35,0,.16) 100%),linear-gradient(104deg,#F5D085 0%,#ECBF70 14%,#E1AF60 27%,#D3A055 40%,#C38D47 52%,#B37C3B 63%,#A57033 74%,#9C672D 84%,#99642A 92%,#A26C2F 100%)',fg:'#090909',bt:'#E8B766'}]
   };
   /* card back art: line pattern + Aluma logo (Lusion style) */
   var BACK='<svg viewBox="0 0 200 280" preserveAspectRatio="none"><g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".75">'+
@@ -480,19 +494,19 @@ a{color:inherit}
   var cards=[0,1,2].map(function(i){
     var c=document.createElement('div'); c.className='card';
     c.innerHTML='<div class="in"><div class="face back"><div class="xlogo">'+LOGO+'</div><p class="nm" contenteditable="plaintext-only" spellcheck="false" aria-label="Name on pass, tap to edit">'+esc(uname)+'</p></div><div class="face front"></div></div>';
-    var bk=c.querySelector('.back'), tp=PASSES.mens[i]; bk.style.setProperty('--bbg',tp.bg); bk.style.setProperty('--bfg',tp.fg); bk.style.setProperty('--xt',tp.xt);
+    var bk=c.querySelector('.back'), tp=PASSES.mens[i]; bk.style.setProperty('--bbg',tp.bg); bk.style.setProperty('--bfg',tp.fg); bk.style.setProperty('--xt',tp.xt); bk.style.setProperty('--xb',tp.xb); bk.style.setProperty('--xl',tp.xl);
     c.addEventListener('click',function(e){ if(e.target.closest('.nm')) return; if(!ready()) return; if(sel===i){ closeSel(); return; } if(sel>=0) return; if(mob&&i!==focus){ focus=i; tabs(); return; } openSel(i); });
     var nmEl=c.querySelector('.back .nm'); nmEl.addEventListener('input',function(){ setName(nmEl.textContent,nmEl); }); nmEl.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); nmEl.blur(); } }); nmEl.addEventListener('blur',function(){ if(!nmEl.textContent.trim()) nmEl.textContent=NAMES[flt]; });
     deck.appendChild(c); return {el:c, fr:c.querySelector('.front')};
   });
-  function fillOne(set,i){ var p=PASSES[set][i], f=cards[i].fr; f.style.setProperty('--bgc',p.bg); f.style.setProperty('--fg',p.fg); f.style.setProperty('--btx',p.bt); f.style.setProperty('--xt',p.xt); f.innerHTML=front(p); uname=NAMES[set]; var bn=cards[i]&&cards[i].el.querySelector('.back .nm'); if(bn) bn.textContent=uname; }
+  function fillOne(set,i){ var p=PASSES[set][i], f=cards[i].fr; f.style.setProperty('--bgc',p.bg); f.style.setProperty('--fg',p.fg); f.style.setProperty('--btx',p.bt); f.style.setProperty('--xt',p.xt); f.style.setProperty('--xb',p.xb); f.style.setProperty('--xl',p.xl); f.innerHTML=front(p); uname=NAMES[set]; var bn=cards[i]&&cards[i].el.querySelector('.back .nm'); if(bn) bn.textContent=uname; }
   function fill(set){ [0,1,2].forEach(function(i){fillOne(set,i)}); }
   fill(flt);
 
   var W,H,CW,CH,mob,MTOP=0,MSC=.5;
   function size(){ W=innerWidth; H=innerHeight; mob=W<=820;
-    CW=mob?Math.min(W*.6,260,(H-360)/1.42):clamp(Math.min(W*.21,(H-330)*.7),200,330); CH=CW*1.42;
-    MSC=mob?Math.min(.62,(H*.34)/(CW*1.42)):1; MTOP=(mob?96:0)+CW*1.42*MSC/2; deck.style.setProperty('--cw',CW+'px'); deck.style.setProperty('--ch',CH+'px'); deck.style.top=mob?'54%':'calc(50% + 50px)'; var d_=document.getElementById('dt'); if(d_) d_.style.top=mob?'54%':'calc(50% + 50px)';
+    CW=mob?Math.min(W*.58,250,(H-360)/1.586):clamp(Math.min(W*.2,(H-330)/1.586),190,300); CH=CW*1.586;
+    MSC=mob?Math.min(.62,(H*.34)/(CW*1.586)):1; MTOP=(mob?96:0)+CW*1.586*MSC/2; deck.style.setProperty('--cw',CW+'px'); deck.style.setProperty('--ch',CH+'px'); deck.style.top=mob?'54%':'calc(50% + 50px)'; var d_=document.getElementById('dt'); if(d_) d_.style.top=mob?'54%':'calc(50% + 50px)';
     var hn=document.getElementById('hint'); if(hn) hn.style.top=(mob? H*.54+CH/2+26+52+18 : H*.5+50+CH/2+28)+'px'; var xb=document.getElementById('xbs'); if(xb) xb.style.top=mob?(H*.54+CH/2+26+52+18+30)+'px':''; window.__adkB=mob?Math.max(0,H-(H*.54+CH/2+26+52)):0;   /* contact folder sits beside the arrows on phones */ }
   addEventListener('resize',size); size();
 
@@ -523,9 +537,20 @@ a{color:inherit}
       '<div class="sg">'+q.f.map(function(x){return '<div><i>'+ico(x)+'</i><span>'+x+'</span></div>'}).join('')+'</div>'+
       '<p class="dp"><s>₹'+q.strike+'</s><b>₹'+q.price+'</b><em>/ year</em></p>'+
       '<input id="pname" maxlength="18" autocomplete="name" placeholder="Type your name" aria-label="Name on your pass" value="'+esc(NAMES[flt])+'">'+
-      '<a class="buy" href="index.html#book">Buy now →</a>';
+      '<a class="buy" id="buyWa" href="#" target="_blank" rel="noopener">Buy now →</a>';
     dt.querySelector('.dx').addEventListener('click',closeSel);
-    dt.querySelector('#pname').addEventListener('input',function(){ setName(this.value,this); });
+    dt.querySelector('#pname').addEventListener('input',function(){ setName(this.value,this); buyLink(); });
+    /* Buy now -> WhatsApp with the chosen pass filled in */
+    function buyLink(){ var nm=(document.getElementById('pname').value||'').trim();
+      var msg='Hi Aluma! I would like to buy the '+q.mem+' Membership ('+q.gl+' '+q.tier+' Pass).\n\n'+
+        '• Plan: '+q.gl+' '+q.tier+' – '+q.mem+' Membership\n'+
+        '• Aluma Access: '+q.acc+'\n'+
+        '• Services: '+q.f.join(', ')+'\n'+
+        '• Price: ₹'+q.price+' / year\n'+
+        (nm?'• Name on pass: '+nm+'\n':'')+
+        '\nPlease share the next steps to complete my purchase. Thank you!';
+      dt.querySelector('#buyWa').href='https://wa.me/917892962859?text='+encodeURIComponent(msg); }
+    buyLink();
   }
   function openSel(i){ sel=i; last=i; panel(i); dt.classList.add('show'); }
   function closeSel(){ sel=-1; dt.classList.remove('show'); }
@@ -537,10 +562,14 @@ a{color:inherit}
 
   function frame(){
     var t=raw(); p=reduced?t:p+(t-p)*.12;
+    var ecoTop=document.getElementById('eco').getBoundingClientRect().top, spT=(sel>=0?1:0);
+    var swp=cards[0].el.classList.contains('swapping')||cards[1].el.classList.contains('swapping')||cards[2].el.classList.contains('swapping');
+    var key=p.toFixed(4)+'|'+SP+'|'+sel+'|'+focus+'|'+last+'|'+mob+'|'+W+'|'+H+'|'+flt+'|'+Math.round(ecoTop)+'|'+window.__ecoOn+'|'+(swp?performance.now():0);
+    if(key===window.__ppKey&&SP===spT){ requestAnimationFrame(frame); return; } window.__ppKey=key;   /* idle: nothing to redraw */
     /* 1. hero: logo + text, light at full */
     var hOut=eio(seg_(p,.06,.2));
     hero.style.opacity=(1-hOut).toFixed(3); hero.style.pointerEvents=hOut>.5?'none':''; hero.style.transform='translateY('+(-hOut*80)+'px) scale('+(1-hOut*.08)+')';
-    var ecoT=document.getElementById('eco').getBoundingClientRect().top, lt=(1-clamp((H*.7-ecoT)/(H*.7),0,1)).toFixed(3); neon.style.opacity=lt; bloom.style.opacity=lt; document.getElementById('screen').style.opacity=lt; /* edge light on hero + cards, fades out as the hair frame comes in */
+    var ecoT=ecoTop, lt=(1-clamp((H*.7-ecoT)/(H*.7),0,1)).toFixed(3); neon.style.opacity=lt; neon.classList.toggle('paused',+lt<.01); bloom.style.opacity=lt; document.getElementById('screen').style.opacity=lt; /* edge light on hero + cards, fades out as the hair frame comes in */
     /* heading */
     var sIn=eo(seg_(p,.3,.42)); sh.style.opacity=sIn.toFixed(3); sh.style.transform='translateY('+((1-sIn)*30)+'px)';
     /* 2. deck rises */
@@ -570,8 +599,9 @@ a{color:inherit}
       c.el.style.opacity=op.toFixed(3); c.el.style.pointerEvents=op<.5?'none':'';
       c.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z.toFixed(1)+'px) rotateX('+tiltX.toFixed(2)+'deg) rotateY('+ry2.toFixed(2)+'deg) rotateZ('+rot.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
       c.el.style.zIndex=(SP>.001&&i===last)?20:(mob?10-Math.abs(dk):(fan<.5?3-i:5));
-      if(!c.el.classList.contains('swapping')) c.el.querySelector('.in').style.transform='rotateY('+flipY.toFixed(1)+'deg)';
-      c.el.querySelector('.in').style.transition=c.el.classList.contains('swapping')?'':'none';
+      var inn=c.inn||(c.inn=c.el.querySelector('.in')), sw=c.el.classList.contains('swapping');
+      if(!sw) inn.style.transform='rotateY('+flipY.toFixed(1)+'deg)';
+      inn.style.transition=sw?'':'none';
     }
     if(sel>=0&&!ready()) closeSel();
     if(mob){ var chs=CH*MSC; MTOP=Math.max(92,(H-chs-22-(dt.offsetHeight||300))/2)+chs/2; }   /* mobile: centre card + details as one group */
@@ -702,6 +732,8 @@ a{color:inherit}
   function frame(){
     var t=raw(); qs=reduced?t:qs+(t-qs)*.12; var q=.36+qs*.64;   /* no split any more: start straight at the heading + cards part */
     var r=eco.getBoundingClientRect(); window.__ecoOn=r.top<H*.5;
+    if(r.top>H*1.1||r.bottom<-H*.1){ requestAnimationFrame(frame); return; }   /* off screen: no work */
+    var sth=steps.offsetHeight, th=et.offsetHeight, cw0=st[0].offsetWidth;
     /* 1. a glowing crack runs across the hair */
     var c=eo(sg(q,0,.1)); crackp.style.strokeDashoffset=(len*(1-c)).toFixed(1);
     /* 2. the hair splits open (top up, bottom down, tilting back in 3D) */
@@ -716,7 +748,7 @@ a{color:inherit}
     /* 3. the title glows up behind it */
     var ti=1;
     /* 4. title moves up to make room for the cards */
-    var up=eio(sg(q,.4,.56)), sth=steps.offsetHeight, th=et.offsetHeight;
+    var up=eio(sg(q,.4,.56));
     var gap=mob?14:Math.max(14,WW*.024), free=WH-sth-gap, targetC=Math.max(th*.62/2+16, free/2+ (mob?6:0));
     var sc=lerp(1,mob?.78:.62,up), y=lerp(0,targetC-WH/2,up);
     et.style.opacity=ti.toFixed(3);
@@ -731,7 +763,7 @@ a{color:inherit}
     /* mobile: slide across the 3 cards */
     if(mob){ var sIdx=Math.round(eio(sg(q,.74,.97))*2); if(sIdx!==lastS){ lastS=sIdx; EI=sIdx; }   /* scroll still moves through the cards… */
       if(drag===null) EX+=(EI-EX)*(reduced?1:.16);                                             /* …and swipes / dots move them too */
-      var cw=st[0].offsetWidth+12, pos=EX*cw-(drag||0); steps.style.transform='translateX('+(-pos).toFixed(1)+'px)';
+      var cw=cw0+12, pos=EX*cw-(drag||0); steps.style.transform='translateX('+(-pos).toFixed(1)+'px)';
       edots.style.opacity=Math.min(1,eo(sg(q,.66,.74))).toFixed(3); [].forEach.call(edots.children,function(d,k){ d.classList.toggle('on',k===EI); }); }
     else steps.style.transform='';
     if(seg&&window.__ecoOn) seg.classList.remove('show');

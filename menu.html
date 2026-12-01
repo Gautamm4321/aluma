@@ -23,9 +23,9 @@
       --olive: #AEB9A5;
       --champagne: #CBB892;
       --chrome: #BFC4C7;
-      --bg: #AEB9A5;
+      --bg: #080808;
       --fg-rgb: 244, 241, 234;
-      --bgc: #AEB9A5;
+      --bgc: #080808;
       --pad: clamp(20px, 4vw, 60px);
     }
 
@@ -322,9 +322,9 @@
 
       <!-- Spread Scrubbing & Page Dots -->
       <div class="flex flex-col items-center gap-1">
-        <div class="flex items-center gap-2 text-xs md:text-sm font-semibold text-[#080808]">
-          <span id="idxLabel" class="uppercase tracking-widest text-[#080808]">Spread</span>
-          <span id="pageIndicator" class="tracking-widest text-[#080808]">1 / 7</span>
+        <div class="flex items-center gap-2 text-xs md:text-sm font-semibold text-[#F4F1EA]">
+          <span id="idxLabel" class="uppercase tracking-widest text-[#F4F1EA]">Spread</span>
+          <span id="pageIndicator" class="tracking-widest text-[#F4F1EA]">1 / 7</span>
         </div>
         <div id="dotTrack" class="flex items-center gap-1.5">
           <!-- Spread dots injected here -->
@@ -999,7 +999,7 @@ let activeCatalog = 'women';
     function updateNavigationDots() {
       const dots = document.getElementById('dotTrack').children;
       for (let i = 0; i < dots.length; i++) {
-        dots[i].className = `h-2 rounded-full transition-all ${i === currentSpread ? 'bg-[#080808] w-5' : 'bg-[#080808]/25 hover:bg-[#080808]/50 w-2'}`;
+        dots[i].className = `h-2 rounded-full transition-all ${i === currentSpread ? 'bg-[#F4F1EA] w-5' : 'bg-[#F4F1EA]/25 hover:bg-[#F4F1EA]/50 w-2'}`;
       }
     }
 
