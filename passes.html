@@ -514,7 +514,8 @@ a{color:inherit}
     var c=document.createElement('div'); c.className='card';
     c.innerHTML='<div class="in"><div class="face back"><div class="xlogo">'+LOGO+'</div><p class="nm" contenteditable="plaintext-only" spellcheck="false" aria-label="Name on pass, tap to edit">'+esc(uname)+'</p></div><div class="face front"></div></div>';
     var bk=c.querySelector('.back'), tp=PASSES.mens[i]; bk.style.setProperty('--bbg',tp.bg); bk.style.setProperty('--bfg',tp.fg); bk.style.setProperty('--xt',tp.xt); bk.style.setProperty('--xb',tp.xb); bk.style.setProperty('--xl',tp.xl);
-    c.addEventListener('click',function(e){ if(e.target.closest('.nm')) return; if(!ready()) return; if(sel===i){ closeSel(); return; } if(sel>=0) return; if(mob&&i!==focus){ focus=i; tabs(); return; } openSel(i); });
+    (function(n){ function lk(){ if(n) n.readOnly=!ready(); } c.addEventListener('touchstart',lk,{passive:true,capture:true}); c.addEventListener('mousedown',lk,true); })(c.querySelector('.nm'));
+    c.addEventListener('click',function(e){ if(!ready()){ var a=document.activeElement; if(a&&a.classList&&a.classList.contains('nm')) a.blur(); if(p>.2&&!window.__ecoOn) settleThen(i); return; } if(e.target.closest('.nm')) return; if(sel===i){ closeSel(); return; } if(sel>=0) return; if(mob&&i!==focus){ focus=i; tabs(); return; } openSel(i); });
     var nmEl=c.querySelector('.back .nm'); nmEl.addEventListener('input',function(){ setName(nmEl.textContent,nmEl); }); nmEl.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); nmEl.blur(); } }); nmEl.addEventListener('blur',function(){ if(!nmEl.textContent.trim()) nmEl.textContent=NAMES[flt]; });
     deck.appendChild(c); return {el:c, fr:c.querySelector('.front'), bk:c.querySelector('.back')};
   });
@@ -542,6 +543,12 @@ a{color:inherit}
   /* ===== pick a pass: others step away, services panel opens ===== */
   var dt=$('dt'), sel=-1, last=1, SP=0;
   function ready(){ return p>.72 && !window.__ecoOn; }
+  /* tapped before the cards have finished landing: glide to the settled cards, then open that pass */
+  function settleThen(i){
+    var r=scene.getBoundingClientRect(), run=scene.offsetHeight-innerHeight, y=scrollY+r.top+run*.8;
+    if(typeof scrollToY==='function') scrollToY(y); else window.scrollTo({top:y,behavior:'smooth'});
+    var t0=Date.now(); (function w(){ if(ready()&&p>.76){ if(mob&&focus!==i){ focus=i; tabs(); } if(sel<0) openSel(i); } else if(Date.now()-t0<4000) setTimeout(w,80); })();
+  }
   var IC={cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
     shave:'<path d="M4 20l7-7"/><path d="M10 10l4-6 6 6-6 4z"/>',
     head:'<circle cx="12" cy="9" r="4.5"/><path d="M4.5 21c1-4 4-6 7.5-6s6.5 2 7.5 6"/><path d="M3 9a9 9 0 0 1 2-5.5M21 9a9 9 0 0 0-2-5.5"/>',
