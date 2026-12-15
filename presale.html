@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aluma Pass Vol. 1 | Your grooming. Unlimited. For ₹999</title>
+<meta name="description" content="Aluma Pass launch: unlimited grooming at a fixed price at Aluma partner salons across Bangalore. ₹999 for the first 100 members.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alata&family=Bungee&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600;700&family=Pinyon+Script&family=Rock+Salt&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--mag:#E0157F;--red:#D9183B;--yel:#E7F05A;--pink:#F6B6CF;--blue:#311FE5;--green:#039866;--col:480px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.col{position:relative;z-index:1;max-width:var(--col);margin:0 auto;background:#fff;min-height:100vh}
+.serif{font-family:'Times New Roman',Times,Georgia,serif}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+
+/* ===== header: MENU · logo · BUY ===== */
+.top{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:54px;padding:0 16px;background:#fff;border-bottom:1.5px solid var(--mag)}
+.top .lnk{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;justify-self:start}
+.top .lnk.r{justify-self:end}
+.logo{position:relative;display:flex;align-items:center;gap:7px;text-decoration:none;padding:4px 8px;border-radius:8px;transition:background .25s,color .25s}
+.logo svg{width:24px;height:auto}
+.logo b{font-family:'Alata','Jost',sans-serif;font-weight:400;font-size:20px;letter-spacing:.2em;line-height:1;margin-right:-.2em}
+.logo small{position:absolute;right:-6px;bottom:-7px;font-size:8px;font-weight:700;letter-spacing:.14em;padding:2px 5px;border-radius:4px;background:var(--yel);color:var(--ink);transform:rotate(-6deg)}
+.logo.k0{color:var(--mag)}.logo.k1{color:var(--blue)}.logo.k2{color:var(--green)}.logo.k3{color:var(--ink)}
+.logo.k4{background:var(--yel);color:var(--ink)}.logo.k4 small{background:var(--mag);color:#fff}
+.logo.k5{color:#fff;background:var(--mag)}
+.logo.k6{color:transparent;-webkit-text-stroke:1.2px var(--mag)}.logo.k6 b{-webkit-text-stroke:1.2px var(--mag)}
+.logo .d1{fill:#039866}.logo .d2{fill:#311FE5}.logo .d3{fill:#C30498}
+.logo.k5 circle{fill:#fff}
+
+/* ticker */
+.tick{overflow:hidden;background:var(--ink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;height:30px;display:flex;align-items:center}
+.tick div{display:inline-flex;gap:28px;padding-left:28px;animation:tick 22s linear infinite}
+.tick span i{font-style:normal;color:var(--yel)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* menu drawer */
+.menu{position:fixed;left:50%;top:0;width:min(100%,var(--col));height:100%;transform:translate(-50%,-100%);z-index:60;background:#fff;display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.on{transform:translate(-50%,0);visibility:visible}
+.menu .mh{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 16px;border-bottom:1.5px solid var(--mag);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.menu nav{flex:1;overflow:auto;padding:16px}
+.menu nav a{display:flex;align-items:baseline;gap:14px;padding:12px 4px;border-bottom:1px solid #eee;text-decoration:none;font-family:'Bodoni Moda',serif;font-size:32px;line-height:1.1}
+.menu nav a small{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--mag)}
+.menu nav a:hover{color:var(--mag);font-style:italic}
+.menu .mf{padding:16px;font-size:12px;color:#777}
+
+/* ===== photo blocks ===== */
+.ph{position:relative;margin:14px 14px 0;overflow:hidden;background:#f2f2f2}
+.ph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.03)}
+.ph .cap{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:58px;line-height:1;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35);pointer-events:none}
+.ph .cap.pink{color:var(--pink)}
+.ph .cap.yel{color:var(--yel)}
+.ph.lace{padding:12px;background:#fff;border:1px solid #111;box-shadow:6px 6px 0 var(--ink)}
+.ph.lace img{aspect-ratio:1/1}
+
+/* sticker */
+.sticker{position:absolute;top:12px;right:12px;width:96px;height:96px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(12deg);box-shadow:0 6px 0 rgba(0,0,0,.15);z-index:2}
+.sticker b{display:block;font-family:'Bodoni Moda',serif;font-size:28px;line-height:.9}
+.sticker span{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.sticker text{font-size:9px;font-weight:700;letter-spacing:1.6px;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== hero title ===== */
+.title{position:relative;text-align:center;margin-top:18px}
+.title .vol{position:absolute;left:calc(50% + 92px);top:10px;font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 7px;border:1.5px solid var(--ink);border-radius:999px;transform:rotate(8deg);background:#fff}
+.title h1{font-size:96px;line-height:1;padding-top:6px;letter-spacing:-.01em}
+.big{margin:4px 18px 0;text-align:center;font-family:'Bodoni Moda',serif;font-size:42px;line-height:1.02;letter-spacing:-.01em}
+.big .u{font-family:'Pinyon Script',cursive;color:var(--mag);font-size:58px;line-height:.9}
+.hl{position:relative;display:inline-block;padding:0 4px}
+.hl::before{content:"";position:absolute;left:0;right:0;bottom:6%;height:42%;background:var(--yel);z-index:-1;transform:skewX(-8deg) rotate(-1deg)}
+.red{margin:14px auto 0;max-width:34ch;padding:0 18px;text-align:center;color:var(--red);font-family:'Times New Roman',Times,serif;font-size:15px;line-height:1.35}
+.claim{margin:16px auto 0;max-width:300px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.claim .bar{margin-top:7px;height:10px;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff}
+.claim .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--mag) 0 6px,#ff4fa8 6px 12px);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+
+/* ===== crazy sections (below the hero) ===== */
+.bung{font-family:'Bungee','Jost',sans-serif;font-weight:400}
+.scrawl{font-family:'Rock Salt',cursive}
+.wave{display:block;width:100%;height:22px}
+
+/* ---- PICK YOUR PASS ---- */
+.pk{margin-top:56px;padding:0 16px;text-align:center}
+.pk .eb{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:5px 12px;border:1.5px solid var(--ink);border-radius:999px;transform:rotate(-2deg)}
+.pk h2{margin-top:14px;font-family:'Bodoni Moda',serif;font-weight:400;font-size:44px;line-height:1}
+.pk h2 em{font-family:'Pinyon Script',cursive;font-style:normal;color:var(--mag);font-size:66px;line-height:.8;margin-left:4px}
+.pk .lede2{margin:8px auto 0;max-width:30ch;color:var(--red);font-family:'Times New Roman',serif;font-size:15px;line-height:1.35}
+.pk .who2{margin-top:16px;display:inline-flex;padding:4px;border-radius:999px;background:#f1f1f1;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.pk .who2 button{height:32px;padding:0 18px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#777;transition:background .25s,color .25s}
+.pk .who2 button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* three mini passes */
+.trio{margin:26px auto 0;display:flex;justify-content:center;gap:12px}
+.mini{--w:92px;position:relative;width:var(--w);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.mini:nth-child(1){transform:rotate(-7deg) translateY(8px)}.mini:nth-child(3){transform:rotate(7deg) translateY(8px)}
+.mini .cd{display:block;width:100%;aspect-ratio:200/280;border-radius:12px;background:var(--bg);border:1px solid var(--xb);position:relative;overflow:hidden;
+  box-shadow:0 14px 22px -14px rgba(0,0,0,.6),inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(0,0,0,.4)}
+.mini .cd::before{content:"";position:absolute;inset:0;background:url(card-grain.png) 0 0/256px 256px repeat;opacity:.3}
+.mini .cd svg{position:absolute;left:50%;top:40%;width:26%;transform:translate(-50%,-50%);fill:var(--xl)}
+.mini .cd b{position:absolute;left:0;right:0;bottom:14%;font-family:'Alata',sans-serif;font-weight:400;font-size:11px;letter-spacing:.24em;padding-left:.24em;color:var(--xt);text-transform:uppercase}
+.mini small{display:block;margin-top:8px;font-size:11px;font-weight:600;color:#666}
+.mini:hover{transform:translateY(-4px) rotate(0)}
+.mini[aria-pressed="true"]{transform:translateY(-12px) rotate(0) scale(1.08)}
+.mini[aria-pressed="true"] small{color:var(--ink)}
+.mini .pk-stk{position:absolute;top:-12px;right:-12px;z-index:2;padding:4px 8px;border-radius:999px;background:var(--yel);color:var(--ink);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 2px 0 var(--ink);transform:rotate(12deg) scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.mini[aria-pressed="true"] .pk-stk{transform:rotate(12deg) scale(1)}
+
+/* the big pass with the other months stacked behind */
+.stage{--cw:min(60vw,240px);position:relative;width:var(--cw);height:calc(var(--cw) * 1.4 + 40px);margin:34px auto 0;perspective:1000px}
+.sc{position:absolute;left:0;top:20px;width:var(--cw);aspect-ratio:200/280;border-radius:calc(var(--cw) * .09);transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.sc .f{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--bg);border:1.25px solid var(--xb);color:var(--xt);transition:transform .25s ease-out;
+  box-shadow:0 30px 44px -26px rgba(0,0,0,.7),inset 1px 1px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(0,0,0,.45),inset 3px 4px 10px rgba(255,255,255,.1),inset -4px -6px 14px rgba(0,0,0,.28)}
+.sc .f::before{content:"";position:absolute;inset:0;background:url(card-grain.png) 0 0/256px 256px repeat;opacity:.3}
+.sc .f::after{content:"";position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(var(--sx,-40%));transition:transform .25s}
+.sc .lg{position:absolute;left:50%;top:38%;width:22%;transform:translate(-50%,-50%);fill:var(--xl)}
+.sc .lg svg{width:100%;height:auto;filter:drop-shadow(0 1px 0 rgba(255,255,255,.28)) drop-shadow(0 -1px 0 rgba(0,0,0,.35))}
+.sc .t1{position:absolute;left:0;right:0;top:9%;font-family:'Alata',sans-serif;font-size:calc(var(--cw) * .05);letter-spacing:.32em;padding-left:.32em;text-transform:uppercase}
+.sc .t2{position:absolute;left:0;right:0;bottom:12%;font-family:'Alata',sans-serif;text-transform:uppercase}
+.sc .t2 b{display:block;font-weight:400;font-size:calc(var(--cw) * .24);line-height:1}
+.sc .t2 span{display:block;font-size:calc(var(--cw) * .05);letter-spacing:.3em;padding-left:.3em}
+.sc .edge{position:absolute;right:calc(var(--cw) * -.02);top:calc(var(--cw) * .1);font-family:'Alata',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--xt);opacity:0;transition:opacity .4s;writing-mode:vertical-rl}
+.sc.back .edge{opacity:.85}
+.sc.pop .f{animation:scpop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes scpop{30%{transform:translateY(-16px) scale(1.03) rotate(-2deg)}}
+
+/* month picker */
+.months{margin:22px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}
+.months button{position:relative;padding:12px 4px 10px;border:1.5px solid #ddd;border-radius:16px;background:#fff;transition:border-color .2s,background .2s,color .2s,transform .2s}
+.months button:hover{transform:translateY(-2px);border-color:var(--ink)}
+.months button b{display:block;font-family:'Bodoni Moda',serif;font-weight:500;font-size:28px;line-height:1}
+.months button span{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.months button small{display:block;margin-top:6px;font-size:11px;color:#777}
+.months button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.months button[aria-selected="true"] small{color:#ccc}
+.months button i{position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--yel);color:var(--ink);border:1px solid var(--ink)}
+.months button i.hot{background:var(--mag);color:#fff;border-color:var(--mag)}
+
+/* price + buy */
+.offer{position:relative;margin:24px auto 0;max-width:420px;padding:22px 18px 20px;border:1.5px solid var(--ink);border-radius:22px;background:#fff;box-shadow:6px 6px 0 var(--ink);text-align:center}
+.offer .nm2{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#666}
+.offer .pr2{margin-top:6px;display:flex;align-items:baseline;justify-content:center;gap:10px}
+.offer .pr2 b{font-family:'Bodoni Moda',serif;font-weight:500;font-size:52px;line-height:1}
+.offer .pr2 s{font-size:17px;color:#999}
+.offer .per{margin-top:4px;font-family:'Times New Roman',serif;font-size:15px;color:var(--red)}
+.save{position:absolute;top:-22px;right:-10px;width:74px;height:74px;border-radius:50%;background:var(--mag);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(14deg);box-shadow:0 4px 0 var(--ink);border:1.5px solid var(--ink)}
+.save b{display:block;font-family:'Bungee',sans-serif;font-weight:400;font-size:17px;line-height:1}
+.save span{display:block;font-size:9px;font-weight:700;letter-spacing:.14em}
+.inc2{list-style:none;margin:16px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;text-align:left;max-width:340px}
+.inc2 li{display:flex;gap:7px;align-items:flex-start;font-size:13.5px;line-height:1.3}
+.inc2 li::before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.buy3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;height:58px;padding:0 10px 0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:background .25s,transform .2s}
+.buy3:hover{background:var(--mag);transform:translateY(-2px)}
+.buy3 span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yel);color:var(--ink);font-size:18px}
+.offer .tiny{margin-top:10px;font-size:11px;color:#777}
+
+/* ---- POLAROID WALL ---- */
+.pwall{margin:64px 0 0;text-align:center}
+.pwall h2{font-family:'Bungee',sans-serif;font-weight:400;font-size:34px;line-height:1;color:var(--ink)}
+.pwall h2 em{display:block;font-family:'Pinyon Script',cursive;font-style:normal;font-size:60px;color:var(--mag);margin-top:-4px}
+.pwall > p{font-family:'Rock Salt',cursive;font-size:12px;color:var(--blue);margin-top:4px}
+.board{position:relative;height:min(640px,150vw);margin:16px 14px 0;border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;
+  background:#C99A6B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pol{position:absolute;width:44%;padding:8px 8px 34px;background:#fff;box-shadow:0 10px 18px -8px rgba(0,0,0,.5);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:box-shadow .2s}
+.pol.drag{cursor:grabbing;box-shadow:0 22px 30px -10px rgba(0,0,0,.55);transition:none}
+.pol img{width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.pol p{position:absolute;left:0;right:0;bottom:7px;font-family:'Rock Salt',cursive;font-size:12px;color:#222}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,236,140,.75);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.pol.p2::before{background:rgba(255,160,205,.75)}.pol.p3::before{background:rgba(160,220,255,.75)}
+.pol.toss{transition:left .5s cubic-bezier(.3,1.4,.5,1),top .5s cubic-bezier(.3,1.4,.5,1),transform .5s}
+
+/* ---- HOTLINE ---- */
+.hot{margin:64px 14px 130px;padding:26px 18px;border:2.5px solid var(--ink);border-radius:26px;background:var(--yel);text-align:center;box-shadow:8px 8px 0 var(--mag)}
+.hot .phone{width:96px;height:96px;margin:0 auto;color:var(--mag);animation:ring 2.2s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,55%,100%{transform:rotate(0)}60%,70%,80%{transform:rotate(-14deg)}65%,75%,85%{transform:rotate(14deg)}}
+.hot h2{margin-top:8px;font-family:'Bungee',sans-serif;font-weight:400;font-size:32px;line-height:1}
+.hot h2 em{display:block;font-family:'Pinyon Script',cursive;font-style:normal;font-size:46px;color:var(--mag);margin-top:2px}
+.hot .row{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hot .row a{display:inline-flex;align-items:center;height:50px;padding:0 20px;border:2.5px solid var(--ink);border-radius:999px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.hot .row a:hover{transform:translate(-2px,-2px)}
+.hot .row .wa{background:#1FC15B;color:#fff}.hot .row .tel{background:#fff;color:var(--ink)}
+
+/* ===== sticky buy bar (column wide) ===== */
+.bar{position:fixed;left:50%;bottom:0;z-index:50;width:min(100%,var(--col));transform:translate(-50%,105%);display:flex;align-items:stretch;background:#fff;border-top:1.5px solid var(--ink);
+  padding-bottom:env(safe-area-inset-bottom,0px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.bar.show{transform:translate(-50%,0)}
+.bar .t{flex:1;min-width:0;padding:9px 14px;line-height:1.25}
+.bar .t b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{display:block;font-size:13px}
+.bar .t s{color:#999;margin-left:4px;font-size:11px}
+.bar .t em{display:block;font-style:normal;font-size:11px;color:var(--mag);font-weight:600}
+.bar a{flex:none;width:40%;max-width:180px;background:var(--ink);color:#fff;text-decoration:none;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;transition:background .25s}
+.bar a:hover{background:var(--mag)}
+.bar a b{font-size:15px;font-weight:600}
+.bar a small{font-size:10px;opacity:.7;margin-top:2px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tick div,.sticker svg,.tcard .spark,.g9 .tile svg,.bulbs i,.vanity .glass::after{animation:none}}
+@media (max-width:380px){.title h1{font-size:82px}.big{font-size:36px}.big .u{font-size:50px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="dots" viewBox="0 0 116 96"><circle class="d1" cx="58" cy="25" r="23"/><circle class="d2" cx="25" cy="71" r="23"/><circle class="d3" cx="91" cy="71" r="23"/></symbol>
+<symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0c1.6 9.4 4.4 13.4 20 20-15.6 6.6-18.4 10.6-20 20-1.6-9.4-4.4-13.4-20-20C15.6 13.4 18.4 9.4 20 0z"/></symbol>
+<symbol id="curl" viewBox="0 0 30 70"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M24 4c-14 2-18 12-10 18s2 14-8 12M24 66c-14-2-18-12-10-18s2-14-8-12M6 34c6 0 10 1 18 1"/><circle cx="24" cy="4" r="2.6" fill="currentColor"/><circle cx="24" cy="66" r="2.6" fill="currentColor"/></symbol>
+<symbol id="burst" viewBox="0 0 200 200"><path fill="currentColor" stroke="#0a0a0a" stroke-width="3" d="M196.0 100.0 L172.1 116.5 L186.5 141.7 L157.9 146.1 L159.9 175.1 L132.1 166.7 L121.4 193.6 L100.0 174.0 L78.6 193.6 L67.9 166.7 L40.1 175.1 L42.1 146.1 L13.5 141.7 L27.9 116.5 L4.0 100.0 L27.9 83.5 L13.5 58.3 L42.1 53.9 L40.1 24.9 L67.9 33.3 L78.6 6.4 L100.0 26.0 L121.4 6.4 L132.1 33.3 L159.9 24.9 L157.9 53.9 L186.5 58.3 L172.1 83.5Z"/></symbol>
+</defs></svg>
+
+<div class="col" id="col">
+  <header class="top">
+    <button class="lnk" type="button" id="mOpen" aria-controls="menu" aria-expanded="false">Menu</button>
+    <a class="logo k0" id="logo" href="index.html" aria-label="Aluma home"><svg viewBox="0 0 116 96" aria-hidden="true"><use href="#dots"/></svg><b>ALUMA</b><small>PASS</small></a>
+    <a class="lnk r" href="#passes">Buy</a>
+  </header>
+  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+  <main>
+    <!-- hero -->
+    <section id="hero">
+      <figure class="ph">
+        <img src="extension-1B.jpg" alt="Three women holding up a hair dryer, a curler and a straightener" fetchpriority="high">
+        <div class="sticker" aria-label="Launch passes left"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><path id="ring" d="M48 48m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring">FIRST 100 MEMBERS ✦ LAUNCH ✦</textPath></text></svg><div><b class="left">37</b><span>left!</span></div></div>
+      </figure>
+      <div class="title"><span class="vol">VOL.1</span><h1 class="script">Aluma Pass</h1></div>
+      <p class="big">Your grooming.<br><span class="u">Unlimited.</span><br>For <span class="hl">₹999.</span></p>
+      <p class="red">Introducing our first edition of salon memberships. One pass for unlimited grooming at a fixed price, at Aluma partner salons across Bangalore, booked in a tap on the Aluma app. Our first 100 members get it for ₹999. We hope you love it.</p>
+      <div class="claim" id="claim" data-claimed="63" data-total="100"><span><b class="n">63</b>/100 passes claimed</span><div class="bar"><i></i></div></div>
+    </section>
+
+    <!-- PICK YOUR PASS -->
+    <section class="pk rv" id="passes">
+      <span class="eb">Step right up</span>
+      <h2>Pick your <em>pass</em></h2>
+      <p class="lede2">Silver, Black or Gold. Then choose 3, 6, 9 or 12 months.</p>
+      <div class="who2" role="group" aria-label="Pass for"><button type="button" data-g="mens" aria-pressed="true">For him</button><button type="button" data-g="womens" aria-pressed="false">For her</button></div>
+      <div class="trio" id="trio" role="group" aria-label="Membership"></div>
+      <div class="stage" id="stage" aria-hidden="true"></div>
+      <div class="months" id="months" role="tablist" aria-label="How long"></div>
+      <div class="offer">
+        <div class="save"><div><b id="oSave">67%</b><span>OFF</span></div></div>
+        <p class="nm2" id="oName">Silver Pass · 3 months</p>
+        <div class="pr2"><b><span class="hl" id="oPrice">₹999</span></b><s id="oWas">₹2,999</s></div>
+        <p class="per" id="oPer">That's about ₹333 a month.</p>
+        <ul class="inc2" id="oInc"></ul>
+        <a class="buy3" id="oBuy" target="_blank" rel="noopener"><b id="oBtn">Buy Silver · 3 months</b><span aria-hidden="true">→</span></a>
+        <p class="tiny">Opens WhatsApp with your pass picked. Launch price for the first 100 members.</p>
+      </div>
+    </section>
+
+    <!-- POLAROID WALL -->
+    <section class="pwall rv">
+      <h2>PROOF WE'RE<em>good</em></h2>
+      <p id="pwHint">drag them around ✦</p>
+      <div class="board" id="board">
+        <figure class="pol" style="left:4%;top:3%;transform:rotate(-7deg)"><img src="nail-1.jpg" alt="Red nails holding a glass of wine" loading="lazy"><p>red era</p></figure>
+        <figure class="pol p2" style="left:51%;top:5%;transform:rotate(6deg)"><img src="keratin-2A.jpg" alt="Frizzy to silky straight hair, before and after" loading="lazy"><p>silk press</p></figure>
+        <figure class="pol p3" style="left:28%;top:24%;transform:rotate(-2deg)"><img src="nail-5.jpg" alt="Tiny painters painting a red nail" loading="lazy"><p>tiny painters</p></figure>
+        <figure class="pol" style="left:3%;top:45%;transform:rotate(5deg)"><img src="hair-care-1B.jpg" alt="Hair wash at the basin" loading="lazy"><p>wash day</p></figure>
+        <figure class="pol p2" style="left:52%;top:47%;transform:rotate(-6deg)"><img src="ex-6.jpeg" alt="Balayage before and after" loading="lazy"><p>glow up</p></figure>
+        <figure class="pol p3" style="left:8%;top:63%;transform:rotate(-4deg)"><img src="extenion-feathers.jpeg" alt="Box of coloured feather extensions" loading="lazy"><p>feather moment</p></figure>
+        <figure class="pol" style="left:50%;top:64%;transform:rotate(7deg)"><img src="nail-8.jpg" alt="Model with long black nails" loading="lazy"><p>main character</p></figure>
+      </div>
+    </section>
+
+    <!-- HOTLINE -->
+    <section class="hot rv">
+      <svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+      <h2>RING RING!<em>the salon is calling</em></h2>
+      <div class="row"><a class="wa" id="hotWa" href="https://wa.me/917892962859" target="_blank" rel="noopener">Pick up on WhatsApp</a><a class="tel" href="tel:+917892962859">Call us</a></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mh"><button type="button" id="mClose">Close</button><span>Aluma</span><a href="#passes" data-close>Buy</a></div>
+  <nav>
+    <a href="index.html"><small>01</small>Home</a>
+    <a href="#passes" data-close><small>02</small>Aluma Pass</a>
+    <a href="founder.html"><small>03</small>Founder story</a>
+    <a href="extension.html"><small>04</small>Hair extension</a>
+    <a href="patch.html"><small>05</small>Hair patch</a>
+    <a href="menu.html"><small>06</small>Menu</a>
+    <a href="offers.html"><small>07</small>Offers</a>
+  </nav>
+  <p class="mf">One membership for hair and beauty. Now live in Bengaluru.</p>
+</div>
+
+<div class="bar" id="bar" role="region" aria-label="Selected pass">
+  <div class="t"><b id="bName">Silver Pass · 3 months</b><span id="bPrice">₹999</span><em id="bMo">or about ₹333 a month</em></div>
+  <a id="bBuy" href="#" target="_blank" rel="noopener"><b>Buy Now →</b><small>Launch price · first 100</small></a>
+</div>
+
+<script>
+(function(){
+  var WA='https://wa.me/917892962859?text=';
+  var $=function(id){ return document.getElementById(id); };
+  var inr=function(n){ return '₹'+n.toLocaleString('en-IN'); };
+
+  /* Silver · Black · Gold finishes (same as the passes page) */
+  var TIERS=[
+    {key:'silver',name:'Silver',img:'firstframe-img.jpg',alt:"Men's haircut before and after",cap:'',xt:'#0E0D0D',xb:'#D9D6D4',xl:'#141313',
+     bg:'linear-gradient(180deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,0) 70%,rgba(0,0,0,.04) 100%),linear-gradient(104deg,#E2DEDD 0%,#D0CCCB 12%,#B9B5B4 24%,#A19D9C 36%,#8A8685 48%,#777372 60%,#696564 72%,#615D5C 84%,#605C5B 92%,#666161 100%)'},
+    {key:'black',name:'Black',img:'nail-2.jpg',alt:'Red nails holding an ace of hearts',cap:'pink',xt:'#E6BC6E',xb:'#8A8A8A',xl:'#E6BC6E',
+     bg:'linear-gradient(172deg,#32302F 0%,#1E1E1E 14%,#141414 30%,#101010 48%,#0B0B0B 66%,#080808 84%,#070707 100%)'},
+    {key:'gold',name:'Gold',img:'nail-4.jpg',alt:'Long red nails holding cherries',cap:'yel',xt:'#0C0804',xb:'#F2D28D',xl:'#3E2408',
+     bg:'linear-gradient(180deg,rgba(255,236,190,.10) 0%,rgba(255,236,190,0) 30%,rgba(0,0,0,0) 55%,rgba(70,35,0,.16) 100%),linear-gradient(104deg,#F5D085 0%,#ECBF70 14%,#E1AF60 27%,#D3A055 40%,#C38D47 52%,#B37C3B 63%,#A57033 74%,#9C672D 84%,#99642A 92%,#A26C2F 100%)'}
+  ];
+  var SERV={
+    mens:{silver:['Hair Cut','Beard & Shave','Head Massage'],black:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up'],gold:['Hair Cut','Beard & Shave','Head Massage','D-tan or Clean Up','Pedicure & Manicure']},
+    womens:{silver:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax'],black:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up'],gold:['Threading','Full Arms Wax','Full Legs Wax','Underarms Wax','D-tan or Clean Up','Pedicure & Manicure']}
+  };
+  /* PLACEHOLDER PRICES (edit here): [launch price, regular price] for 3, 6, 9 and 12 months */
+  var MONTHS=[3,6,9,12];
+  var PRICE={
+    silver:[[999,2999],[1899,5499],[2699,7999],[3299,9999]],
+    black: [[1499,4499],[2799,8499],[3999,11999],[4999,14999]],
+    gold:  [[1999,5999],[3699,10999],[5299,15999],[6499,19999]]
+  };
+  var TAGS=['Launch','','','Best value'];
+  var g='mens';
+  var dots='<svg viewBox="0 0 116 96" aria-hidden="true"><use href="#dots"/></svg>';
+  function msg(ti,mi){ var t=TIERS[ti], p=PRICE[t.key][mi];
+    return WA+encodeURIComponent('Hi Aluma, I would like to buy the '+t.name+' Pass ('+(g==='mens'?"Men's":"Women's")+') for '+MONTHS[mi]+' months at the launch price of '+inr(p[0])+'.'); }
+
+  /* ticker */
+  var cl=$('claim'), claimed=+cl.dataset.claimed, total=+cl.dataset.total, left=total-claimed;
+  var tk='<span>Your grooming</span><span><i>✦</i> Unlimited</span><span>For ₹999</span><span><i>✦</i> First 100 members</span><span>'+left+' passes left</span><span><i>✦</i> Partner salons across Bangalore</span>';
+  $('tick').innerHTML=tk+tk;
+  [].forEach.call(document.querySelectorAll('.left'),function(e){ e.textContent=left; });
+  setTimeout(function(){ cl.querySelector('.bar i').style.width=(claimed/total*100)+'%'; },500);
+
+  /* logo changes colour as you scroll (and every few seconds) */
+  var logo=$('logo'), lk=0, lastStep=0;
+  function nextLogo(){ lk=(lk+1)%7; logo.className='logo k'+lk; }
+  setInterval(nextLogo,2600);
+
+  /* sticky buy bar: the pass picked in the lab */
+  var barEl=$('bar'), hero=$('hero');
+  function bar(){ var t=TIERS[tier], p=PRICE[t.key][mon];
+    $('bName').textContent=t.name+' Pass · '+MONTHS[mon]+' months';
+    $('bPrice').innerHTML=inr(p[0])+' launch price<s>'+inr(p[1])+'</s>';
+    $('bMo').textContent='or about '+inr(Math.round(p[0]/MONTHS[mon]))+' a month';
+    $('bBuy').href=msg(tier,mon); }
+  /* ===== PICK YOUR PASS: mini passes + stacked months + offer ===== */
+  var tier=0, mon=0;
+  var trio=$('trio'), stage=$('stage'), monthsEl=$('months');
+  trio.innerHTML=TIERS.map(function(t,i){ return '<button type="button" class="mini" data-t="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+t.name+' Pass">'+
+    '<span class="pk-stk">picked!</span><span class="cd">'+dots+'<b>'+t.name+'</b></span><small>from '+inr(PRICE[t.key][0][0])+'</small></button>'; }).join('');
+  [].forEach.call(trio.querySelectorAll('.cd'),function(c,i){ ['bg','xt','xb','xl'].forEach(function(k){ c.style.setProperty('--'+k,TIERS[i][k]); }); });
+  stage.innerHTML=MONTHS.map(function(m,i){ return '<div class="sc" data-m="'+i+'"><div class="f"><p class="t1"></p><div class="lg">'+dots+'</div><p class="t2"><b>'+m+'</b><span>Months</span></p></div><span class="edge">'+m+' MO</span></div>'; }).join('');
+  var scs=[].slice.call(stage.querySelectorAll('.sc'));
+  var MTAG=['<i>Launch</i>','<i>Popular</i>','','<i class="hot">Best value</i>'];
+  function paintPick(pop){
+    var t=TIERS[tier], p=PRICE[t.key][mon];
+    [].forEach.call(trio.querySelectorAll('.mini'),function(b,i){ b.setAttribute('aria-pressed',String(i===tier)); });
+    scs.forEach(function(c,i){ var k=(i-mon+4)%4, f=c.querySelector('.f');
+      ['bg','xt','xb','xl'].forEach(function(v){ f.style.setProperty('--'+v,t[v]); c.style.setProperty('--'+v,t[v]); });
+      c.querySelector('.t1').textContent=t.name+' Pass';
+      c.style.zIndex=10-k; c.classList.toggle('back',k>0);
+      c.style.transform=k===0?'none':'translate('+(k*14)+'px,'+(-k*10)+'px) rotate('+(k*3.5)+'deg) scale('+(1-k*.04)+')';
+      c.style.filter=k?'brightness('+(1-k*.08)+')':'';
+      if(pop && k===0){ c.classList.remove('pop'); c.offsetWidth; c.classList.add('pop'); } });
+    monthsEl.innerHTML=MONTHS.map(function(m,i){ return '<button type="button" role="tab" data-m="'+i+'" aria-selected="'+(i===mon)+'">'+MTAG[i]+'<b>'+m+'</b><span>months</span><small>'+inr(PRICE[t.key][i][0])+'</small></button>'; }).join('');
+    $('oName').textContent=t.name+' Pass · '+MONTHS[mon]+' months';
+    $('oPrice').textContent=inr(p[0]); $('oWas').textContent=inr(p[1]);
+    $('oSave').textContent=Math.round((1-p[0]/p[1])*100)+'%';
+    $('oPer').textContent="That's about "+inr(Math.round(p[0]/MONTHS[mon]))+' a month.';
+    $('oInc').innerHTML=SERV[g][t.key].map(function(s){ return '<li>Unlimited '+s+'</li>'; }).join('');
+    $('oBtn').textContent='Buy '+t.name+' · '+MONTHS[mon]+' months';
+    $('oBuy').href=msg(tier,mon); $('oBuy').setAttribute('aria-label','Buy the '+t.name+' Pass for '+MONTHS[mon]+' months at '+inr(p[0])+' on WhatsApp');
+    bar();
+  }
+  trio.addEventListener('click',function(e){ var b=e.target.closest('.mini'); if(!b) return; tier=+b.dataset.t; paintPick(true); });
+  monthsEl.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; mon=+b.dataset.m; paintPick(true); });
+  stage.addEventListener('click',function(){ mon=(mon+1)%4; paintPick(true); });
+  stage.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5, f=scs[mon].querySelector('.f');
+    f.style.transform='rotateY('+(x*16).toFixed(1)+'deg) rotateX('+(-y*12).toFixed(1)+'deg)'; f.style.setProperty('--sx',(x*80).toFixed(0)+'%'); });
+  stage.addEventListener('pointerleave',function(){ scs.forEach(function(c){ var f=c.querySelector('.f'); f.style.transform=''; f.style.setProperty('--sx','-40%'); }); });
+  document.querySelector('.pk .who2').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; g=b.dataset.g;
+    [].forEach.call(this.querySelectorAll('button'),function(x){ x.setAttribute('aria-pressed',String(x===b)); }); paintPick(false); });
+  paintPick(false);
+
+  /* ===== POLAROID WALL: drag on desktop, tap to toss on phones ===== */
+  (function(){
+    var board=$('board'), z=10, pols=[].slice.call(board.querySelectorAll('.pol'));
+    if(!matchMedia('(hover:hover)').matches) $('pwHint').textContent='tap to toss them ✦';
+    pols.forEach(function(p){
+      var sx, sy, ox, oy, moved=false, mouse=false;
+      p.addEventListener('pointerdown',function(e){ mouse=e.pointerType==='mouse'; p.style.zIndex=++z; sx=e.clientX; sy=e.clientY; ox=p.offsetLeft; oy=p.offsetTop; moved=false;
+        if(mouse){ p.classList.add('drag'); p.setPointerCapture(e.pointerId); e.preventDefault(); } });
+      p.addEventListener('pointermove',function(e){ if(!mouse||!p.classList.contains('drag')) return; var dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>3) moved=true;
+        var bw=board.clientWidth, bh=board.clientHeight;
+        p.style.left=Math.max(-p.offsetWidth*.3,Math.min(bw-p.offsetWidth*.7,ox+dx))+'px'; p.style.top=Math.max(-20,Math.min(bh-p.offsetHeight*.6,oy+dy))+'px'; });
+      p.addEventListener('pointerup',function(e){ p.classList.remove('drag');
+        if(!mouse && Math.abs(e.clientX-sx)<8 && Math.abs(e.clientY-sy)<8){ /* toss */
+          var bw=board.clientWidth, bh=board.clientHeight; p.classList.add('toss');
+          p.style.left=(Math.random()*(bw-p.offsetWidth))+'px'; p.style.top=(Math.random()*(bh-p.offsetHeight))+'px'; p.style.transform='rotate('+(Math.random()*20-10).toFixed(1)+'deg)';
+          setTimeout(function(){ p.classList.remove('toss'); },550); } });
+    });
+  })();
+
+  $('hotWa').href=WA+encodeURIComponent('Hi Aluma! I picked up the hotline. Tell me about the Aluma Pass.');
+
+  var tick=false;
+  addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false;
+    var vh=innerHeight, h=hero.querySelector('.big').getBoundingClientRect().bottom<60, f=false;
+    barEl.classList.toggle('show',h && !f);
+    var step=Math.floor(scrollY/260); if(step!==lastStep){ lastStep=step; nextLogo(); }
+  }); },{passive:true});
+
+  /* menu */
+  var menu=$('menu'), mo=$('mOpen');
+  function setMenu(o){ menu.classList.toggle('on',o); mo.setAttribute('aria-expanded',String(o)); document.body.style.overflow=o?'hidden':''; if(o) $('mClose').focus(); else mo.focus(); }
+  mo.addEventListener('click',function(){ setMenu(true); });
+  $('mClose').addEventListener('click',function(){ setMenu(false); });
+  menu.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) setMenu(false); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape' && menu.classList.contains('on')) setMenu(false); });
+
+  /* reveal */
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.1});
+    [].forEach.call(document.querySelectorAll('.rv'),function(e){ io.observe(e); }); }
+  else [].forEach.call(document.querySelectorAll('.rv'),function(e){ e.classList.add('in'); });
+
+  /* floating salon tools in the margins (desktop) */
+  function gems(){ if(window.AlumaGems) AlumaGems.start({column:$('col')}); }
+  if(document.readyState==='complete') gems(); else addEventListener('load',gems);
+})();
+</script>
+<script src="aluma-gems.js" defer></script>
+</body>
+</html>
